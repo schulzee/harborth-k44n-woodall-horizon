@@ -1,0 +1,47 @@
+Using jobs=10, tri_mode=tm8 (8 triples)
+  [PASS] 0A Reversed-Pair Peeling (#124): cr(K_{4,4,7})=168 + 7*12 + 8 + 8 == 268 => c_{ij} >= 1
+  [PASS] 0B Woodall (1993): Z(7,9)=144 => Z(8,9)=ceil(8*144/6)=192; 4 + 9*8 + 192 = 268
+=== Section 3: Reversed-Pair Peeling & Exhaustive F_2 Classification of K_{4,4} (w_1 = 4..12) ===
+  [PASS] 3A Reversed-Pair Peeling (#124): cr(K_{4,4,5})=92 + 5*12 + 4*2 + 4*2 == 168 => c_{ij} >= 1
+  [PASS] 3B Classified all 875 rot orbits (sum==6^8=1679616); w_1=4..12 orbits: [5, 5, 29, 83, 241, 582, 1541, 3402, 6864] (total=12,752, 196 ms)
+  [INFO] Compiler: Apple clang version 21.0.0 (clang-2100.3.34.2) (-O3 -std=c++17)
+  [INFO] Generated untrusted PSD factor B_int (5040 x 169 int32) in 8.24s
+  [INFO] SHA256(BintT.bin)=0103b2a6cae09b01460fefbf59932ef260fa2057954309aac90c62ea0c89aff7
+  [INFO] SHA256(prow0.bin)=3ce2acfdd54eae0640ea3bf9395fefd514919ea5e1e8702b55951937e09c6a8c
+=== Section 1 & 2: Exhaustive __int128 PSD Verification + compute_all_a Calibration ===
+  [PASS] 1A Exhaustive __int128 entrywise PSD & antipodal check: 12703320 pairs, computed_M_PSD=16783032, max_diag=201353097, q_range=[-3440359,201353097], entry_dom_pass=1, anti_fails=0 (984.974 ms)
+  [PASS] 2A Calibrated C++ compute_all_a exact min(a) == CaDiCaL RotationEncoder((1,4,4)) across 9 representative core orbits (one per w_1=4..12)
+  [PASS] 2B Non-vacuousness check on F=0 orb=0: req=193 found exact star-level relaxation witness wit_c==192, req=192 PROVED >= 192
+
+=== Section 3: 100% Lossless Exact-Integer Dual + Two-Stage __int128 B&B (F = 0..8, ALL w_2 >= 0) ===
+  [PASS] F=0, w1= 4 (w2=0): 5 orbits closed trivially (w_i <= 0 => W_9 <= 0 < 1 => cr >= 268)
+  [PASS] F=1, w1= 5 (w2=0): orbs=   5 (S1_PSD=   0, S2_BB=  5), tuples=  19, proved=     95/     95, wits=0, nodes=38,932,463, max_orb=0(28698ms), lp=1.1s, bb=29.71s
+  [PASS] F=2, w1= 4 (w2=1): 5 orbits closed trivially (w_i <= 0 => W_9 <= 0 < 3 => cr >= 270)
+  [PASS] F=2, w1= 6 (w2=0): orbs=  29 (S1_PSD=   7, S2_BB= 22), tuples= 200, proved=   5800/   5800, wits=0, nodes=714,062,149, max_orb=0(94142ms), lp=3.5s, bb=113.60s
+  [PASS] F=3, w1= 5 (w2=1): orbs=   5 (S1_PSD=   1, S2_BB=  4), tuples=   2, proved=     10/     10, wits=0, nodes=    54,973, max_orb=0(549ms), lp=0.8s, bb=1.55s
+  [PASS] F=3, w1= 7 (w2=0): orbs=  83 (S1_PSD=  29, S2_BB= 54), tuples=1592, proved= 132136/ 132136, wits=0, nodes= 6,106,927, max_orb=1(11010ms), lp=19.2s, bb=44.86s
+  [PASS] F=4, w1= 4 (w2=2): 5 orbits closed trivially (w_i <= 0 => W_9 <= 0 < 5 => cr >= 272)
+  [PASS] F=4, w1= 6 (w2=1): orbs=  29 (S1_PSD=  11, S2_BB= 18), tuples=  45, proved=   1305/   1305, wits=0, nodes=   753,088, max_orb=0(1713ms), lp=2.0s, bb=7.28s
+  [PASS] F=4, w1= 8 (w2=0): orbs= 241 (S1_PSD= 153, S2_BB= 88), tuples=1038, proved= 250158/ 250158, wits=0, nodes=57,276,732, max_orb=10(111670ms), lp=22.9s, bb=115.98s
+  [PASS] F=5, w1= 5 (w2=2): orbs=   5, tuples=   0 (CLOSED BY EXACT INT LP in 0.77s!)
+  [PASS] F=5, w1= 7 (w2=1): orbs=  83 (S1_PSD=  43, S2_BB= 40), tuples=1214, proved= 100762/ 100762, wits=0, nodes=   382,123, max_orb=1(1752ms), lp=16.3s, bb=17.90s
+  [PASS] F=5, w1= 9 (w2=0): orbs= 582 (S1_PSD= 427, S2_BB=155), tuples=1719, proved=1000458/1000458, wits=0, nodes=17,440,606, max_orb=0(198877ms), lp=26.1s, bb=200.49s
+  [PASS] F=6, w1= 4 (w2=3): 5 orbits closed trivially (w_i <= 0 => W_9 <= 0 < 7 => cr >= 274)
+  [PASS] F=6, w1= 6 (w2=2): orbs=  29, tuples=   0 (CLOSED BY EXACT INT LP in 0.96s!)
+  [PASS] F=6, w1= 8 (w2=1): orbs= 241 (S1_PSD= 181, S2_BB= 60), tuples= 897, proved= 216177/ 216177, wits=0, nodes=   271,249, max_orb=10(5549ms), lp=18.9s, bb=8.44s
+  [PASS] F=6, w1=10 (w2=0): orbs=1541 (S1_PSD=1282, S2_BB=259), tuples= 930, proved=1433130/1433130, wits=0, nodes= 4,175,297, max_orb=7(18993ms), lp=69.3s, bb=44.35s
+  [PASS] F=7, w1= 5 (w2=3): orbs=   5, tuples=   0 (CLOSED BY EXACT INT LP in 0.80s!)
+  [PASS] F=7, w1= 7 (w2=2): orbs=  83 (S1_PSD=  75, S2_BB=  8), tuples= 377, proved=  31291/  31291, wits=0, nodes=    41,028, max_orb=1(834ms), lp=6.1s, bb=6.45s
+  [PASS] F=7, w1= 9 (w2=1): orbs= 582 (S1_PSD= 519, S2_BB= 63), tuples= 440, proved= 256080/ 256080, wits=0, nodes=   425,199, max_orb=0(7586ms), lp=14.7s, bb=8.82s
+  [PASS] F=7, w1=11 (w2=0): orbs=3402 (S1_PSD=3114, S2_BB=288), tuples= 444, proved=1510488/1510488, wits=0, nodes=   929,326, max_orb=266(2453ms), lp=107.5s, bb=26.92s
+  [PASS] F=8, w1= 4 (w2=4): 5 orbits closed trivially (w_i <= 0 => W_9 <= 0 < 9 => cr >= 276)
+  [PASS] F=8, w1= 6 (w2=3): orbs=  29, tuples=   0 (CLOSED BY EXACT INT LP in 0.84s!)
+  [PASS] F=8, w1= 8 (w2=2): orbs= 241 (S1_PSD= 204, S2_BB= 37), tuples= 111, proved=  26751/  26751, wits=0, nodes=    17,043, max_orb=10(797ms), lp=10.9s, bb=3.77s
+  [PASS] F=8, w1=10 (w2=1): orbs=1541 (S1_PSD=1406, S2_BB=135), tuples= 139, proved= 214199/ 214199, wits=0, nodes=   364,127, max_orb=7(1749ms), lp=74.8s, bb=11.23s
+  [PASS] F=8, w1=12 (w2=0): orbs=6864 (S1_PSD=6559, S2_BB=305), tuples= 139, proved= 954096/ 954096, wits=0, nodes=   354,814, max_orb=155(1447ms), lp=0.0s, bb=26.69s
+
+========================================================================================
+ALL F = 0..8 REGIMES CERTIFIED (0 WITNESSES, 100% EXACT PURE INTEGER):
+  (F, orbit) pairs = 15,645 (LP/trivial=93, S1_PSD=14,011, S2_BB=1,541)
+  B&B/Stage-1 proofs = 6,132,936, total B&B nodes = 841,587,144, wall = 1077.6s!
+========================================================================================

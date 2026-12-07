@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this preprint, Lean formalization, or verification suite, please cite it as below."
+title: "Unconditional Classical Crossing Numbers of K_{4,4,7} through K_{4,4,10}, General Reversed-Pair Peeling, and Even-Part Horizon Collapse for Harborth's Conjecture"
+version: "1.0.0"
+date-released: "2026-12-07"
+authors:
+  - family-names: "Schulze"
+    given-names: "Thomas"
+repository-code: "https://github.com/schulzee/harborth-k44n-woodall-horizon"
+url: "https://github.com/schulzee/harborth-k44n-woodall-horizon"
+license: MIT
+keywords:
+  - crossing number
+  - complete tripartite graphs
+  - Harborth conjecture
+  - Zarankiewicz conjecture
+  - Woodall horizon
+  - rotation systems
+  - SAT solving
+  - LRAT proof checking
+  - Lean 4

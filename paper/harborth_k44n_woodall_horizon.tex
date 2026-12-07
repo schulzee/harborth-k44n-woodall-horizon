@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[
+  hidelinks,
+  pdftitle={Unconditional Classical Crossing Numbers of K(4,4,7) through K(4,4,10), General Reversed-Pair Peeling, and Even-Part Horizon Collapse for Harborth's Conjecture},
+  pdfauthor={Thomas Schulze},
+  pdfcreator={LaTeX}
+]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\crnum}{cr}
+\DeclareMathOperator{\Aut}{Aut}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\Large\bfseries Unconditional Exact Classical Crossing Numbers of $K_{4,4,7}$, $K_{4,4,8}$, $K_{4,4,9}$, and $K_{4,4,10}$, General Reversed-Pair Peeling, and Even-Part Horizon Collapse for Harborth's Conjecture}
+\author{Thomas Schulze\\
+\small (AI-assisted mathematical research preprint; not yet refereed by a human mathematician;\\
+\small see Section~\ref{sec:provenance})}
+\date{December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\fbox{\parbox{0.97\textwidth}{\small
+\textbf{AI-Provenance \& Review Status:} All proofs, certificates, Lean~4 formalizations, SAT/LRAT verifiers, exact integer branch-and-bound engines, and text in this preprint were generated and audited by AI agents with \textbf{zero human peer review yet}. Every new computational claim is backed by independently checkable \texttt{lrat-check} proofs ($35$ for $K_{4,4,7}$ plus $168$ for $K_{4,4,9}/K_{4,4,10}$), pure-integer dual LP certificates, zero-float checked \texttt{\_\_int128} PSD/branch-and-bound runs, and kernel-checked Lean~4.33.1 modules (\texttt{0 sorryAx}, \texttt{0 native\_decide}). Independent human verification is strongly encouraged.}}
+
+\medskip
+
+\begin{abstract}
+Building on the unconditional classical values $\crnum(K_{4,4,4}) = 60$, $\crnum(K_{4,4,5}) = 92$, and $\crnum(K_{4,4,6}) = 124$, we advance Harborth's conjecture for complete tripartite graphs along both the exact finite frontier and the general all-$n$ theory:
+\begin{enumerate}
+  \item \textbf{Unconditional Woodall Horizon for $K_{4,4,n}$.} Using only published classical bipartite crossing numbers---Kleitman's $\min(a,b) \le 6$ values and Woodall's 1993 values $\crnum(K_{7,7}) = 81$ and $\crnum(K_{7,9}) = 144$, which imply $\crnum(K_{8,n}) = Z(8,n)$ through $n = 10$---we prove unconditionally that
+  \[
+    \crnum(K_{4,4,7}) = 168, \quad
+    \crnum(K_{4,4,8}) = 212, \quad
+    \crnum(K_{4,4,9}) = 268, \quad
+    \crnum(K_{4,4,10}) = 324,
+  \]
+  matching Harborth's conjectured value $H(4,4,n)$ across the entire classical Woodall bipartite horizon $n \le 10$, with zero reliance on unrefereed preprints, zero $6$-vertex realizability atlas (\texttt{atlas6.json}), and zero floating-point trust. Notably, once $\crnum(K_{4,4,9}) = 268$ and the $168$ \texttt{lrat-check}-verified $K_{3,4,4}$ triple bounds are established, $\crnum(K_{4,4,10}) = 324$ closes in $0.5\text{ s}$ with zero new SAT and zero branch-and-bound via a two-line $5$-subset integer-divisibility lift ($3 C_5 \ge 160 \implies C_5 \ge 54 \implies C_{10} \ge 243 \ge 241$).
+  \item \textbf{General Reversed-Pair Peeling.} For \emph{all} integers $l, m \ge 1$ and $n \ge 2$, we give a zero-computer topological proof (with algebraic/combinatorial core formalized in Lean~4.33.1) that any good drawing $D$ of $K_{l,m,n}$ containing two vertices $u, v$ in the $n$-part whose stars do not cross ($c_{uv}(D) = 0$) satisfies $\crnum(D) \ge \crnum(K_{l,m,n-2}) + H(l,m,n) - H(l,m,n-2)$, immediately forcing $c_{ij}(D) \ge 1$ on every minimal counterexample.
+  \item \textbf{General Join-Graph \& Even-Part Horizon Collapse.} For any host graph $G$ on $S \ge 1$ vertices and $f(n) = c_0 + c_1 n + Z(S,n)$, assuming only $1$-vertex deletion $\crnum(G + \overline{K}_{2r-1}) \ge f(2r-1)$ and $\crnum(K_{S,2r}) \ge Z(S,2r)$ (with \emph{no} core lower bound $X_0 \ge c_0$), every drawing with deficit $L$ satisfies $(2r-1)L + (X_2 - Z(S,2r)) \le X_0 - c_0$. Combined with the sharp $4$-subset $C_4$ simple-drawing cap $\crnum_{\max}(G) \le \tau_4(G)$, every even step $2r \ge \max(2, \tau_4(G) - c_0 + 2)$ collapses unconditionally, cutting earlier even-part horizons in half ($K_{4,4,2r}$ for $2r \ge 34$, $K_{4,6,2r}$ for $2r \ge 80$, $K_{6,6,2r}$ for $2r \ge 192$) and classifying exactly when the $1$-step excess vanishes across all parities.
+  \item \textbf{Exact Structural Barriers.} We establish three exact obstructions explaining why pure uncoupled-LP and pairwise Woodall-distance methods cannot by themselves close Harborth's conjecture for all $n$, highlighted by an explicit $28$-rotation rational witness $\mathbf{y} \in \Delta_{5039}$ proving that Woodall's $5040 \times 5040$ matrix $D_8 - 6J$ is \emph{not} copositive: $\mathbf{y}^T D_8 \mathbf{y} = \frac{461}{77} < 6$, yielding explicit discrete multisets beating $Z(8,N)$ at $N = 616$ ($1{,}132{,}208 < 1{,}134{,}672$) and $N = 617$ ($1{,}135{,}896 < 1{,}138{,}368$).
+\end{enumerate}
+\end{abstract}
+
+%=============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%=============================================================================
+
+Let $\crnum(G)$ denote the classical topological crossing number of a finite simple graph $G$ on the sphere $S^2$ (equivalently, in $\R^2$). Set $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$ and $Z(m,n) := z(m) z(n)$. For complete bipartite graphs, Zarankiewicz's conjecture asserts $\crnum(K_{m,n}) = Z(m,n)$. Kleitman~\cite{Kle70} proved this unconditionally for $\min(m,n) \le 6$, and Woodall~\cite{Woo93} proved $\crnum(K_{7,7}) = 81$ and $\crnum(K_{7,9}) = 144$, from which elementary $1$-vertex-deletion averaging yields
+\begin{equation}\label{eq:woodall-horizon}
+  \crnum(K_{7,8}) = 108, \quad
+  \crnum(K_{8,8}) = 144, \quad
+  \crnum(K_{8,9}) = 192, \quad
+  \crnum(K_{8,10}) = 240.
+\end{equation}
+Beyond $n = 10$, Zarankiewicz's conjecture for $K_{8,n}$ remains open in the published peer-reviewed literature; thus $n = 10$ is the exact classical Woodall bipartite horizon for the family $K_{4,4,n}$.
+
+For complete tripartite graphs $K_{l,m,n}$, Harborth~\cite{Har71} conjectured that $\crnum(K_{l,m,n}) = H(l,m,n)$, where
+\begin{equation}\label{eq:harborth-formula}
+  H(l,m,n) := z(l)z(m) + z(m)z(n) + z(n)z(l)
+              + z(l)\left\lfloor \frac{mn}{2} \right\rfloor
+              + z(m)\left\lfloor \frac{nl}{2} \right\rfloor
+              + z(n)\left\lfloor \frac{lm}{2} \right\rfloor.
+\end{equation}
+For $l = m = 4$ we have $z(4) = 2$, $z(8) = 12$, and
+\[
+  H(4,4,n) = 4 + 8n + Z(8,n) = 4 + 8n + 12\left\lfloor\frac{n}{2}\right\rfloor\left\lfloor\frac{n-1}{2}\right\rfloor,
+\]
+giving $H(4,4,n) = 60, 92, 124, 168, 212, 268, 324$ for $n = 4, 5, 6, 7, 8, 9, 10$. In our companion preprint~\cite{Sch26a}, pure subset-LP methods coupled with rotation-system LRAT proofs resolved $K_{4,4,4} = 60$, $K_{4,4,5} = 92$, and $K_{4,4,6} = 124$, while explicit fractional LP phantoms showed that subset-LP methods alone stall at $166 < 168$ on $K_{4,4,7}$.
+
+Breaking past $K_{4,4,6}$ requires combining three new structural tools: (i) \emph{General Reversed-Pair Peeling}, which forces every pair of stars in the $n$-part of a minimal counterexample to cross at least once ($c_{ij} \ge 1$); (ii) \emph{Star-Level Rotation Relaxation}, which couples the exact $\F_2$-parity classification of the $K_{4,4}$ core ($12{,}752$ canonical orbits for $X_{AB} \in \{4,\dots,12\}$) with Woodall's cyclic-rotation distance $d_{\mathrm{Woodall}}$ on $K_{2,8}$ and an exhaustively verified exact integer PSD factor $Q = B_{\mathrm{int}} B_{\mathrm{int}}^T \le M_{\mathrm{PSD}} D_{8,\ge 1}$ (entrywise); and (iii) \emph{Exact-Integer Duals with $5$-Subset Chv\'atal--Gomory Lifts}, which close both the high-$F$ tail of $K_{4,4,9}$ and the entire $K_{4,4,10}$ case with zero new SAT or branch-and-bound.
+
+\begin{theorem}[Unconditional Woodall Horizon for $K_{4,4,n}$]\label{thm:woodall-horizon}
+The classical topological crossing numbers of $K_{4,4,7}$, $K_{4,4,8}$, $K_{4,4,9}$, and $K_{4,4,10}$ satisfy
+\[
+  \crnum(K_{4,4,7}) = 168, \qquad
+  \crnum(K_{4,4,8}) = 212, \qquad
+  \crnum(K_{4,4,9}) = 268, \qquad
+  \crnum(K_{4,4,10}) = 324,
+\]
+each matching Harborth's conjectured value $H(4,4,n)$.
+\end{theorem}
+
+\begin{theorem}[General Reversed-Pair Peeling for All $K_{l,m,n}$]\label{thm:peeling}
+Let $l, m \ge 1$ and $n \ge 2$ be integers, and let $D$ be any good spherical drawing of $K_{l,m,n}$ with vertex partition $(A, B, C)$ of sizes $(l, m, n)$. Suppose there exist distinct vertices $u, v \in C$ whose induced stars $S(u)$ and $S(v)$ do not cross in $D$, i.e., $c_{uv}(D) = 0$. Then
+\begin{equation}\label{eq:peeling-bound}
+  \crnum(D) \;\ge\; \crnum(K_{l,m,n-2}) + (n - 2)\,z(l + m) + m\,z(l) + l\,z(m).
+\end{equation}
+Furthermore, the additive jump matches Harborth's exact step-$2$ difference identically:
+\begin{equation}\label{eq:harborth-step2}
+  H(l, m, n) - H(l, m, n - 2) \;=\; (n - 2)\,z(l + m) + m\,z(l) + l\,z(m).
+\end{equation}
+In particular, if $\crnum(K_{l,m,n-2}) \ge H(l,m,n-2)$ and $\crnum(D) < H(l,m,n)$, then $c_{uv}(D) \ge 1$ for every unordered pair $\{u, v\} \subset C$.
+\end{theorem}
+
+\begin{theorem}[General Join-Graph \& Even-Part Horizon Collapse]\label{thm:horizon-collapse}
+Let $G$ be any finite simple graph on $S \ge 1$ vertices, let $c_0, c_1 \in \Z$, and define $f(n) := c_0 + c_1 n + Z(S, n)$. Let $r \ge 1$ and let $D$ be any good drawing of the join $G + \overline{K}_{2r}$ with crossing decomposition $\crnum(D) = X_0 + X_1 + X_2$, where $X_0 = \crnum_D(G)$, $X_1$ counts crossings between $E(G)$ and $E(\overline{K}_{2r}, V(G))$, and $X_2 = \crnum_D(K_{S,2r})$. Assume only that:
+\begin{enumerate}
+  \item every $(2r-1)$-vertex deletion satisfies $\crnum(D - u) \ge f(2r-1)$, and
+  \item $X_2 \ge Z(S, 2r)$.
+\end{enumerate}
+(No lower bound $X_0 \ge c_0$ is assumed.) Let $L := f(2r) - \crnum(D)$ be the deficit. Then
+\begin{equation}\label{eq:even-collapse-ineq}
+  (2r - 1)\,L + \bigl(X_2 - Z(S, 2r)\bigr) \;\le\; X_0 - c_0.
+\end{equation}
+Consequently, writing $\tau_4(G)$ for the number of unordered pairs of vertex-disjoint edges of $G$ whose four endpoints induce a $4$-cycle in $G$ (so $\crnum_{\max}(G) \le \tau_4(G)$ for every simple drawing of $G$, attained by generic contiguous-arc convex drawings of complete $t$-partite graphs), we have $\crnum(D) \ge f(2r)$ unconditionally for every even
+\begin{equation}\label{eq:horizon-bound}
+  2r \;\ge\; \max\bigl(2,\; \tau_4(G) - c_0 + 2\bigr).
+\end{equation}
+For complete tripartite graphs $K_{l,m,2r}$ with $l, m$ even and $c_0 = Z(l,m)$, $\tau_4(K_{l,m}) = \binom{l}{2}\binom{m}{2}$, yielding unconditional even-step collapse whenever $2r \ge \binom{l}{2}\binom{m}{2} - Z(l,m) + 2$ (in particular $2r \ge 34$ for $K_{4,4,2r}$, $2r \ge 80$ for $K_{4,6,2r}$, and $2r \ge 192$ for $K_{6,6,2r}$).
+\end{theorem}
+
+\begin{theorem}[Exact Non-Copositivity of Woodall's Matrix $D_8 - 6J$]\label{thm:d8-barrier}
+Let $D_8 \in \Z_{\ge 0}^{5040 \times 5040}$ be Woodall's cyclic-rotation distance matrix on the $5040$ cyclic orderings of an $8$-element set. Then $D_8 - 6J$ is \emph{not} copositive: there exists an explicit rational probability vector $\mathbf{y} \in \Delta_{5039}$ supported on $28$ rotations (with rational denominators dividing $616$) such that
+\begin{equation}\label{eq:461-77}
+  \mathbf{y}^T D_8 \mathbf{y} \;=\; \frac{461}{77} \;=\; 6 - \frac{1}{77} \;\approx\; 5.987013 \;<\; 6.
+\end{equation}
+Consequently, for every integer $t \ge 1$, there exist explicit multisets of $N = 616t$ (even) and $N' = 616t + 1$ (odd) rotations whose pairwise Woodall-distance sums strictly undercut $Z(8, N)$ by $\Theta(N^2)$:
+\[
+  A_t \;=\; Z(8, 616t) - 2464 t^2, \qquad
+  A'_t \;=\; Z(8, 616t + 1) - 2464 t^2 - 8t,
+\]
+giving $1{,}132{,}208 < 1{,}134{,}672 = Z(8,616)$ and $1{,}135{,}896 < 1{,}138{,}368 = Z(8,617)$ at $t = 1$.
+\end{theorem}
+
+%=============================================================================
+\section{General Reversed-Pair Peeling for All $K_{l,m,n}$}
+\label{sec:peeling}
+%=============================================================================
+
+We present the complete zero-computer proof of Theorem~\ref{thm:peeling}; its algebraic identities, bipartite crossing decomposition, and finite-sum cycle inequalities are formalized in \texttt{lean/\allowbreak GeneralReversedPairPeeling.lean} (Lean~4.33.1, zero \texttt{sorryAx}, zero custom axioms).
+
+\begin{proof}[Proof of Theorem~\ref{thm:peeling}]
+First verify the algebraic identity~\eqref{eq:harborth-step2}. For any integer $k$, $z(k) - z(k-2) = k - 2$ (check even $k = 2q$: $q(q-1) - (q-1)(q-2) = 2q - 2 = k - 2$; odd $k = 2q + 1$: $q^2 - (q-1)^2 = 2q - 1 = k - 2$). Substituting $n$ and $n-2$ into~\eqref{eq:harborth-formula} and using $\lfloor (n-2)a/2 \rfloor = \lfloor na/2 \rfloor - a$ together with $z(l) + z(m) + \lfloor lm/2 \rfloor = z(l + m)$ immediately gives~\eqref{eq:harborth-step2}.
+
+Now let $D$ be a good spherical drawing of $K_{l,m,n}$ with $u, v \in C$ distinct and $c_{uv}(D) = 0$. Let $H := D - \{u, v\}$ be the induced good drawing of $K_{l,m,n-2}$, and let $Q := S(u) \cup S(v)$ be the induced drawing of $K_{2, l+m}$ on $\{u, v\}$ and $A \cup B$. Every crossing of $D$ falls into one of four pairwise-disjoint edge-pair classes:
+\begin{enumerate}
+  \item Crossings internal to $H$: at least $\crnum(K_{l,m,n-2})$.
+  \item Crossings between $Q$ and $S(w)$ for each $w \in C \setminus \{u, v\}$: for each fixed $w$, the induced subdrawing on $\{u, v, w\} \cup (A \cup B)$ is a good drawing of $K_{3, l+m}$ whose edges between $u$ and $v$ do not cross ($c_{uv}(D) = 0$). Since $\crnum(K_{3, s}) = z(3) z(s) = z(s)$ for all $s \ge 1$ (Kleitman~\cite{Kle70}), the crossings between $Q = S(u) \cup S(v)$ and $S(w)$ count \emph{all} crossings of this $K_{3, l+m}$ subdrawing, giving at least $z(l + m)$ crossings per $w \in C \setminus \{u, v\}$, hence at least $(n - 2)\,z(l + m)$ in total.
+  \item Crossings between $Q$ and $E(A, B)$: because $c_{uv}(D) = 0$ and $D$ is good (adjacent edges do not cross, and edges of $S(u)$ do not cross edges of $S(v)$), the $l + m$ disjoint paths $P_x := u\text{--}x\text{--}v$ ($x \in A \cup B$) meet only at their endpoints $u, v$ and partition $S^2$ into $l + m$ topological lunes bounded by consecutive paths in the cyclic rotation $\pi_u$ around $u$ (with $\pi_v$ being the exact reverse of $\pi_u$).
+  For each fixed $b \in B$, the $l$ edges $\{ab : a \in A\}$ connect $b$ to all $l$ vertices of $A$. Contracting each path $P_a$ ($a \in A$) to a single vertex $a$ in a small neighborhood of $P_a$ (or equivalently, connecting a new vertex $b'$ inside the lune side of $b$ along the $l$ arcs $ba$ without introducing new crossings among $\{P_a\}$) yields a drawing of $K_{3, l}$ on $\{u, v, b\}$ and $A$ whose only crossings are between $E(b, A)$ and $Q_A := \bigcup_{a \in A} P_a$ (since $E(b, A)$ consists of edges incident to $b$ and $Q_A$ is crossing-free). Hence $E(b, A)$ crosses $Q_A \subset Q$ at least $\crnum(K_{3, l}) = z(l)$ times for each $b \in B$, contributing at least $m\,z(l)$ crossings.
+  Symmetrically, for each $a \in A$, the star $E(a, B)$ crosses $Q_B := \bigcup_{b \in B} P_b$ at least $\crnum(K_{3, m}) = z(m)$ times, contributing at least $l\,z(m)$ crossings.
+  Crucially, the edge sets $Q_A$ and $Q_B$ are \emph{edge-disjoint} subsets of $Q$, so the $m\,z(l)$ crossings between $E(A, B)$ and $Q_A$ and the $l\,z(m)$ crossings between $E(A, B)$ and $Q_B$ are strictly disjoint!
+\end{enumerate}
+Summing these four disjoint contributions establishes~\eqref{eq:peeling-bound}.
+\end{proof}
+
+\begin{remark}
+Specializing Theorem~\ref{thm:peeling} to $(l, m) = (4, 4)$ gives $H(4,4,n) - H(4,4,n-2) = 12(n-2) + 16$:
+$n = 7$: $92 + 60 + 16 = 168$;
+$n = 8$: $124 + 72 + 16 = 212$;
+$n = 9$: $168 + 84 + 16 = 268$;
+$n = 10$: $212 + 96 + 16 = 324$.
+Thus $c_{ij}(D) \ge 1$ holds unconditionally on every minimal counterexample at $n = 7, 8, 9, 10$.
+\end{remark}
+
+%=============================================================================
+\section{Star-Level Rotation Relaxation and Exact Zero-Float Certification}
+\label{sec:methodology}
+%=============================================================================
+
+Let $D$ be a putative good spherical drawing of $K_{4,4,n}$ ($n \in \{7, 8, 9, 10\}$) with $\crnum(D) \le H(4,4,n) - 1$. Decompose its crossings as
+\[
+  \crnum(D) = X_{AB} + \sum_{i=0}^{n-1} m_i + C_n,
+\]
+where $X_{AB} = \crnum_D(K_{4,4}) = 4 + F$ ($F \ge 0$ by Kleitman's $\crnum(K_{4,4}) = 4$), $m_i = \crnum_D(S(v_i), K_{4,4}) = 8 - w_i$ ordered so $w_0 \ge w_1 \ge \dots \ge w_{n-1}$, $W_n := \sum_{i=0}^{n-1} w_i$, and $C_n := \sum_{0 \le i < j \le n-1} c_{ij}(D) = Z(8, n) + E_n$ ($E_n \ge 0$ by~\eqref{eq:woodall-horizon}). Then
+\begin{equation}\label{eq:main-deficit}
+  \crnum(D) = H(4,4,n) + F - W_n + E_n \le H(4,4,n) - 1
+  \;\Longleftrightarrow\;
+  E_n \le W_n - F - 1,
+\end{equation}
+which forces $W_n \ge F + 1$, while $\crnum(K_{1,4,4}) \ge 12$ gives $w_i \le \min(8, F)$ for all $i$.
+
+\subsection{Exhaustive $\F_2$-Parity Core Classification ($w_1 \in \{4, \dots, 12\}$)}
+For any good drawing of the $K_{4,4}$ core, every $K_{2,2}$ $4$-cycle crosses itself $0$ or $1$ times ($w_2 = 0$, by the $C_4$ single-crossing lemma proved in \nolinkurl{docs/DRAWING_TO_CNF_REDUCTION_PROOF.md}), and each of the $36$ $4$-cycles has its crossing parity uniquely determined modulo $2$ by the $8$ cyclic vertex rotations $(r_A, r_B) \in \{0,\dots,5\}^8$ via Tutte's $\F_2$ crossing-parity equation. Enumerating all $6^8 = 1{,}679{,}616$ rotation assignments modulo $((S_4 \times S_4) \rtimes \Z_2) \times \{\pm 1\}$ partitions the core into $875$ rotation orbits and exactly **$12{,}752$ canonical $\F_2$-parity core orbits** across $w_1 = 4, \dots, 12$:
+\[
+  (5,\; 5,\; 29,\; 83,\; 241,\; 582,\; 1541,\; 3402,\; 6864).
+\]
+As a defensive check, our verifiers certify not only $w_2 = 0$ ($w_1 = 4 + F$) but also every parity-compatible $w_2 \ge 1$ branch with $w_1 + 2w_2 = 4 + F$ ($w_1 \ge 4$).
+
+\subsection{Star-Level Rotation Cost $a(x)$ and Woodall Distance}
+For a fixed core orbit $(r_A, r_B, x_{\mathrm{mask}})$ and any cyclic rotation $x \in \Z_8^{\mathrm{rot}}$ ($5040$ cyclic orderings of $A \cup B$) around an apex $v \in C$, the exact minimum number of mixed crossings $a(x) \in \{0, \dots, 48\}$ (with sentinel $99$ if no valid $\F_2$-compatible insertion exists) between $S(v)$ and $K_{4,4}$ is computed by enumerating all $256$ insertion-slot profiles on $A$ and $B$ matching the $\F_2$ witness-parity signature. For any two apices $u, v \in C$ with cyclic rotations $x_u, x_v$, Woodall~\cite{Woo93} proved $c_{uv}(D) \ge d_{\mathrm{Woodall}}(x_u, x_v)$, while Theorem~\ref{thm:peeling} adds $c_{uv}(D) \ge 1$, giving
+\[
+  c_{uv}(D) \;\ge\; \max\!\bigl(d_{\mathrm{Woodall}}(x_u, x_v),\; 1,\; L(w_u, w_v)\bigr),
+\]
+where $L(w_u, w_v)$ is the upstream LRAT-verified pair lower bound $\Phi_{\mathrm{free}} / \Phi_{j1}$ from~\cite{Sch26a}.
+
+\subsection{Exact Integer PSD Factor $Q = B_{\mathrm{int}} B_{\mathrm{int}}^T \le M_{\mathrm{PSD}} D_{8,\ge 1}$ (Zero Floating-Point Trust)}
+For $K_{4,4,9}$ ($F \in \{0,\dots,8\}$), naive $9$-vertex branch-and-bound over $12{,}752$ core orbits would be prohibitive. We overcome this via a two-stage certifier (\texttt{verifiers/k449\_certify\_bb.cpp}) with \textbf{zero floating-point trust}:
+\begin{itemize}
+  \item \textbf{Stage 0 (Exhaustive \texttt{\_\_int128} Entrywise PSD Verification).} From the $S_8$-invariant eigenspaces of $D_{8,\ge 1}[u,v] := \max(d_{\mathrm{Woodall}}(u,v), 1)$ combined via an LP hint (total rank $169$), we round to an explicit integer factor $B_{\mathrm{int}} \in \Z^{5040 \times 169}$. Its Gram matrix $Q := B_{\mathrm{int}} B_{\mathrm{int}}^T \in \Z^{5040 \times 5040}$ is positive semidefinite by construction ($y^T Q y = \|B_{\mathrm{int}}^T y\|_2^2 \ge 0$). At load time the C++ verifier enforces $|B_{\mathrm{int}}[u,k]| \le 65{,}536$, then exhaustively checks all $5040 \cdot 5041 / 2 = 12{,}703{,}320$ unordered pairs $(u \le v)$ in exact \texttt{\_\_int128} arithmetic to compute the smallest denominator $M_{\mathrm{PSD}}$ ($16{,}783{,}032$) satisfying the \emph{entrywise} domination
+  \[
+    Q[u, v] \;\le\; M_{\mathrm{PSD}} \cdot D_{8,\ge 1}[u, v] \quad \forall\, u, v, \qquad
+    \max_u Q[u, u] \;\le\; 12 M_{\mathrm{PSD}}, \qquad
+    |Q[u,v]| \le 2^{31} - 1,
+  \]
+  together with Woodall's antipodal triangle inequalities $d_{\mathrm{Woodall}}(u,v) \ge 12 - \phi_0(u) - \phi_0(v)$ and $\ge 12 - \psi_0(u) - \psi_0(v)$ ($0$ failures). Because every rotation multiplicity vector $y \in \Z_{\ge 0}^{5040}$ is entrywise nonnegative, entrywise domination immediately yields $y^T Q y \le M_{\mathrm{PSD}}\, y^T D_{8,\ge 1} y$.
+  \item \textbf{Stage 1 (Exact \texttt{\_\_int128} PSD/QP Orbit Closure).} For any $9$ rotations $(x_0, \dots, x_8)$ with $t = \sum_i b_{x_i}$ ($b_u$ the $u$-th row of $B_{\mathrm{int}}$), $\sum_{i < j} D_{8,\ge 1}[x_i, x_j] \ge \|t\|^2 / (2 M_{\mathrm{PSD}}) - 54$. For any integer tangent vector $v \in \Z^{169}$, scale $S = 1000$, and rational $\lambda = \ell_n / \ell_d \in [0, 1]$, the tangent inequality gives
+  \[
+    X_{AB} + (1 - \lambda)\cdot 192 - \lambda\!\left(54 + \frac{\|v\|^2}{2 M_{\mathrm{PSD}} S^2}\right)
+    + 9 \min_{u \in \{0,\dots,5039\}} \left(a(u) + \frac{\lambda\, v \cdot b_u}{M_{\mathrm{PSD}} S}\right)
+    \;\le\; \crnum(D).
+  \]
+  Multiplying through by $2 M_{\mathrm{PSD}} S^2 \ell_d$ and verifying strictly $> 267 \cdot 2 M_{\mathrm{PSD}} S^2 \ell_d$ in checked \texttt{\_\_int128} arithmetic (with float Frank--Wolfe used solely as an untrusted hint, guarded by $|v_k| \le 10^{12}$) proves $\crnum(D) \ge 268$ for \emph{all} rotation $9$-tuples simultaneously with zero search nodes. This single stage closes **$14{,}011$ of the $15{,}645$ $(F, \text{orbit})$ pairs ($89.6\%$)** in $0$ B\&B nodes.
+  \item \textbf{Stage 2 (Exact Integer B\&B with Exact Reduced-Cost Child Filtering).} For the remaining $1{,}541$ $(F,\text{orbit})$ pairs, we combine exact $\Aut(\text{core})$ symmetry breaking on slot $0$, equal-weight block ordering, disjoint prefix/cross/suffix edge-partition lower bounds, antipodal bounds, and exact \texttt{\_\_int128}-verified PSD node pruning plus reduced-cost child pruning (with $S = 256$, $\sum w_i \le 2560$, all products with $2S = 512$ promoted to \texttt{\_\_int128} before multiplication, and zero signed bitshifts).
+\end{itemize}
+
+\subsection{Pure-Integer Primal--Dual LP Certification}
+In every Python LP filter (\texttt{verify\_k447}, \texttt{verify\_k448}, \texttt{verify\_k449\_highF\_and\_k4410}, \texttt{verify\_k449\_lowF\_exact\_int}), HiGHS is invoked strictly as an untrusted dual oracle. Given rounded nonnegative integer dual weights $Y_r \ge 0$ on subset constraints $S_r$, we set
+\[
+  D_{\mathrm{eff}} := \max\!\left(S_{\mathrm{scale}},\;\max_e \sum_{r : e \in S_r} Y_r\right), \qquad
+  Z_e := D_{\mathrm{eff}} - \sum_{r : e \in S_r} Y_r \;\ge\; 0,
+\]
+and certify the exact integer lower bound $\lceil (\sum_r Y_r b_r + \sum_e Z_e L_e) / D_{\mathrm{eff}} \rceil$ purely in unbounded Python integer arithmetic.
+
+%=============================================================================
+\section{Unconditional Proofs of $\crnum(K_{4,4,7}) = 168$ and $\crnum(K_{4,4,8}) = 212$}
+\label{sec:k447-k448}
+%=============================================================================
+
+\subsection{Exact Classical Crossing Number of $K_{4,4,7}$}
+An explicit $15$-vertex $3$D integer spherical geodesic embedding verifies $\crnum(K_{4,4,7}) \le 168$ ($455$ non-coplanar triples, $1{,}916$ disjoint edge pairs, $168$ distinct rays). For a putative counterexample $\crnum(D) \le 167$, Theorem~\ref{thm:peeling} at $(4,4,7)$ forces $c_{ij} \ge 1$.
+\begin{itemize}
+  \item \textbf{Five uncoupled $K_{3,4,4}$ triple bounds ($35/35$ \texttt{lrat-check} proofs).} Across all $7$ canonical swap-equivalence $K_{4,4}$ necklaces, \nolinkurl{verify_k447_exact_classical_168_unconditional_lrat.py} certifies in pure \texttt{s2-j1} CNF (zero $X_{AB}$-coupling, valid for all $F \ge 0$):
+  \[
+    (1,1,1) \ge 13,\quad (2,1,1) \ge 15,\quad (2,2,1) \ge 17,\quad (2,2,2) \ge 19,\quad (3,1,1) \ge 17.
+  \]
+  \item \textbf{High-$F$ closure ($F \ge 9$).} Lossless exact-integer duals over all $7$-tuples with $c_{ij} \ge 1$ prove the uncoupled bound $W_7 - E_7 \le 9$ ($0$ survivors), closing all $F \ge 9$ unconditionally.
+  \item \textbf{Low-$F$ closure ($F \in \{0, \dots, 8\}$).} Lossless exact-integer $K_7$ duals reduce $F \in \{0,\dots,8\}$ across all $12{,}752$ core orbits (and all defensive $w_2 \ge 1$ branches) to $605{,}272$ orbit$\times$tuple queries, all proved with $0$ witnesses by \texttt{k447\_certify\_bb.cpp} ($305.5\text{ s}$ total wall time).
+\end{itemize}
+
+\subsection{Exact Classical Crossing Number of $K_{4,4,8}$ (Zero New SAT)}
+An explicit $16$-vertex $3$D integer spherical geodesic embedding verifies $\crnum(K_{4,4,8}) \le 212$ ($4\text{ ms}$). For a putative counterexample $\crnum(D) \le 211$, Theorem~\ref{thm:peeling} at $(4,4,8)$ forces $c_{ij} \ge 1$.
+\begin{itemize}
+  \item \textbf{Algebraic closure of $F \le 6$:} Averaging $\crnum(K_{4,4,7}) = 168$ ($C(S_7) \ge 108 + W(S_7) - F$) over all $8$ $7$-subsets gives $6(144 + E_8) \ge 8 \cdot 108 + 7 W_8 - 8 F \implies 6 E_8 \ge 7 W_8 - 8 F$; combining with $6 E_8 \le 6 W_8 - 6 F - 6$ yields $F + 1 \le W_8 \le 2F - 6 \implies F \ge 7$.
+  \item \textbf{Algebraic closure of $F \ge 10$:} Averaging the uncoupled bound $W(S_7) - E(S_7) \le 9$ over all $8$ $7$-subsets gives $6 E_8 \ge 7 W_8 - 72$; combining with $6 E_8 \le 6 W_8 - 6 F - 6$ yields $F + 1 \le W_8 \le 66 - 6F \implies F \le 9$.
+  \item \textbf{Exact closure of $F \in \{7, 8, 9\}$ ($17.5\text{ s}$, zero new SAT):} Lossless exact-integer $K_8$ duals eliminate $F = 9$ completely ($0$ survivors) and leave only three $8$-tuples across all $F \ge 0$: $(1^8)$ at $F = 7$, and $(2, 1^7), (2, 2, 1^6)$ at $F = 8$. Across all $12{,}747$ orbits for $F \in \{7, 8\}$, \texttt{k447\_certify\_bb} certifies $(1^7) \implies C_7 \ge 109$, $(2,1^6) \implies C_7 \ge 109$, and $(2,2,1^5) \implies C_7 \ge 110$ ($0$ witnesses), whence $8$-fold averaging yields $C_8 \ge \lceil 872/6 \rceil = 146 > 145$, $\lceil 871/6 \rceil = 146 > 145$, and $\lceil 878/6 \rceil = 147 > 146$, respectively.
+\end{itemize}
+
+%=============================================================================
+\section{Unconditional Proofs of $\crnum(K_{4,4,9}) = 268$ and $\crnum(K_{4,4,10}) = 324$}
+\label{sec:k449-k4410}
+%=============================================================================
+
+\subsection{Irreducible 8-Triple Uncoupled Table \texttt{TM8} ($168/168$ \texttt{lrat-check})}
+Section~2 of \nolinkurl{verifiers/verify_k449_highF_and_k4410.py} strengthens the five $K_{4,4,7}$ uncoupled $K_{3,4,4}$ triple bounds via **$168$ independent \texttt{cadical --lrat=true} + \texttt{lrat-check} UNSAT proofs** ($49{,}179\text{ MB}$ total proof volume, $1{,}116.2\text{ s}$ wall clock across $6$ workers, pure \texttt{s2-j1} with zero $X_{AB}$-coupling), establishing the irreducible minimal table \texttt{TM8} summarized in Table~\ref{tab:tm8}. Dropping any single entry of \texttt{TM8} by $1$ creates $1$--$10$ survivors for $W_9 - E_9 \le 9$; moreover, $(1,1,1)$ at $E = (6,6,4)$ ($C_3 = 16$) and $(2,1,1)$ at $C_3 \le 17$ are satisfiable on \texttt{s2-j1}, so $(1,1,1) \ge 16$ and $(2,1,1) \ge 17$ are sharp \texttt{s2-j1} thresholds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Triple lower bound (\texttt{TM8}) & Base & New \texttt{lrat-check} & Partition / encoding & Max proof \\
+\midrule
+$w \ge (2,2,2) \implies C_3 \ge 20$ & $19$ & $7/7$ & $E = (6,6,7)$ & $62.9\text{ s}$ \\
+$w \ge (2,2,-1) \implies C_3 \ge 14$ & $12$ & $7/7$ & $3$-totalizer $C_3 \le 13$ & $101.6\text{ s}$ \\
+$w \ge (2,2,0) \implies C_3 \ge 16$ & $12$ & $7/7$ & $3$-totalizer $C_3 \le 15$ & $125.3\text{ s}$ \\
+$w \ge (2,1,0) \implies C_3 \ge 14$ & $12$ & $7/7$ & $3$-totalizer $C_3 \le 13$ (no $\mathrm{lex}(v_1,v_2)$) & $165.3\text{ s}$ \\
+$w \ge (3,1,1) \implies C_3 \ge 18$ & $17$ & $14/14$ & $E \in \{(6,6,5), (7,6,4)\}$ & $78.1\text{ s}$ \\
+$w \ge (2,2,1) \implies C_3 \ge 19$ & $17$ & $42/42$ & $6$ partitions of $17, 18$ & $194.5\text{ s}$ \\
+$w \ge (2,1,1) \implies C_3 \ge 17$ & $15$ & $42/42$ & $6$ partitions of $15, 16$ & $161.8\text{ s}$ \\
+$w \ge (1,1,1) \implies C_3 \ge 16$ & $13$ & $42/42$ & $6$ partitions of $13, 14, 15$ & $133.5\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\caption{Irreducible $8$-triple uncoupled $K_{3,4,4}$ table \texttt{TM8} ($168/168$ \texttt{lrat-check} verified).}
+\label{tab:tm8}
+\end{table}
+
+\subsection{Exact Classical Crossing Number of $K_{4,4,9}$}
+An explicit $17$-vertex $3$D integer spherical geodesic embedding verifies $\crnum(K_{4,4,9}) \le 268$ ($680$ non-coplanar triples, $2{,}952$ disjoint edge pairs, $268$ distinct rays, $5\text{ ms}$). For any putative counterexample $\crnum(D) \le 267$, Theorem~\ref{thm:peeling} gives $c_{ij} \ge 1$, and Woodall's $Z(8,9) = 192$ gives $E_9 \le W_9 - F - 1$ ($W_9 \ge F + 1$).
+
+\begin{itemize}
+  \item \textbf{High-$F$ closure ($F \ge 9$).} Using \texttt{TM8} and pure-integer duals, Section~3 of \nolinkurl{verify_k449_highF_and_k4410.py} proves sequentially:
+  \begin{enumerate}
+    \item Uncoupled $W_7 - E_7 \le 8$ ($122{,}595$ checked, $14{,}630$ exact duals, $0$ survivors);
+    \item Uncoupled $W_8 - E_8 \le 8$ ($35{,}907$ checked, $12$ exact duals, $0$ survivors), whence $9$-fold averaging gives $7 E_9 \ge 8 W_9 - 120$, forcing $F + 1 \le W_9 \le 113 - 7F \implies F \le 14$, while $36$-fold $7$-subset averaging under $E_9 \le W_9 - 10$ gives $21 E_9 \ge 28 W_9 - 432 \implies 7 W_9 \le 222 \implies W_9 \le 31$;
+    \item Uncoupled $W_9 - E_9 \le 9$ over $W_9 \in [10, 31]$ ($600{,}172$ checked, $204$ plain duals, $5$ Chv\'atal--Gomory duals with $99$ cached subset duals, $0$ survivors).
+  \end{enumerate}
+  Hence $E_9 \ge W_9 - 9$, contradicting $E_9 \le W_9 - F - 1$ for every $F \ge 9$.
+  \item \textbf{Exact weight floor $w_8 \ge -39$ ($m_i \le 47$) for low-$F$.} By $\crnum(K_{4,4,8}) = 212$, the $8$-vertex subdrawing on $\{v_0,\dots,v_7\}$ satisfies $C_8 \ge 144 + W_8 - F$. Adding $\sum_{i=0}^7 c_{i8} \ge 8$ gives $C_9 \ge 152 + (W_9 - w_8) - F$. Comparing with $C_9 \le 191 + W_9 - F$ forces $-w_8 \le 39$, i.e., $w_8 \ge -39$ (so $m_i \le 47 < 48$ for all $i$ and all $F \ge 0$).
+  \item \textbf{Low-$F$ closure ($F \in \{0,\dots,8\}$).} Using the exact zero-float two-stage engine (\nolinkurl{verify_k449_lowF_exact_int.py} + \texttt{k449\_certify\_bb.cpp}) with \texttt{TM8}, all $15{,}645$ $(F, \text{orbit})$ pairs across $w_1 = 4, \dots, 12$ and all defensive $w_2 \ge 0$ branches are certified with **$0$ witnesses** (see Table~\ref{tab:k449-lowf}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$F$ & $(F,\text{orbit})$ pairs & LP/trivial & Stage-1 PSD & Stage-2 B\&B & Proofs & Witnesses \\
+\midrule
+$0$ & $5$ & $5$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $5$ & $0$ & $0$ & $5$ & $95$ & $0$ \\
+$2$ & $34$ & $5$ & $7$ & $22$ & $5{,}800$ & $0$ \\
+$3$ & $88$ & $0$ & $30$ & $58$ & $132{,}146$ & $0$ \\
+$4$ & $275$ & $5$ & $164$ & $106$ & $251{,}463$ & $0$ \\
+$5$ & $670$ & $5$ & $470$ & $195$ & $1{,}101{,}220$ & $0$ \\
+$6$ & $1{,}816$ & $34$ & $1{,}463$ & $319$ & $1{,}649{,}307$ & $0$ \\
+$7$ & $4{,}072$ & $5$ & $3{,}708$ & $359$ & $1{,}797{,}859$ & $0$ \\
+$8$ & $8{,}680$ & $34$ & $8{,}169$ & $477$ & $1{,}195{,}046$ & $0$ \\
+\midrule
+\textbf{Total} & $\mathbf{15{,}645}$ & $\mathbf{93}$ & $\mathbf{14{,}011}$ & $\mathbf{1{,}541}$ & $\mathbf{6{,}132{,}936}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\caption{Complete exact zero-float certification of $K_{4,4,9} = 268$ for $F = 0, \dots, 8$ (all $w_2 \ge 0$ branches included).}
+\label{tab:k449-lowf}
+\end{table}
+
+\subsection{Exact Classical Crossing Number of $K_{4,4,10}$ (Zero New SAT, Zero B\&B)}
+An explicit $18$-vertex $3$D integer spherical geodesic embedding verifies $\crnum(K_{4,4,10}) \le 324$ ($816$ non-coplanar triples, $3{,}552$ disjoint edge pairs, $324$ distinct rays, $6\text{ ms}$). For any putative counterexample $\crnum(D) \le 323$, Theorem~\ref{thm:peeling} with $\crnum(K_{4,4,8}) = 212$ forces $c_{ij} \ge 1$, and Woodall's $Z(8,10) = 240$ gives $E_{10} \le W_{10} - F - 1$ ($W_{10} \ge F + 1$).
+\begin{enumerate}
+  \item \textbf{Closure of $F \in \{0,\dots,8\}$:} Averaging $\crnum(K_{4,4,9}) = 268$ ($C(S_9) \ge 192 + W(S_9) - F$) over all $10$ $9$-subsets (each edge in $8$ subsets) yields $8(240 + E_{10}) \ge 10 \cdot 192 + 9 W_{10} - 10 F \implies 8 E_{10} \ge 9 W_{10} - 10 F$. Combining with $8 E_{10} \le 8 W_{10} - 8 F - 8$ forces $F + 1 \le W_{10} \le 2F - 8 \implies F \ge 9$.
+  \item \textbf{Closure of $F \ge 10$ and pinning of $F = 9$:} Averaging the certified uncoupled bound $W(S_9) - E(S_9) \le 9$ ($C(S_9) \ge 183 + W(S_9)$) over all $10$ $9$-subsets yields $8 E_{10} \ge 9 W_{10} - 90$. Combining with $8 E_{10} \le 8 W_{10} - 8 F - 8$ forces $F + 1 \le W_{10} \le 82 - 8F \implies 9F \le 81 \implies F \le 9$. Thus $F = 9$, $W_{10} = 10$, and $C_{10} \le 240$ (required $\ge 241$).
+  \item \textbf{Exact-integer $K_{10}$ dual scan:} At $F = 9, W_{10} = 10$, Section~4C of \nolinkurl{verify_k449_highF_and_k4410.py} scans all $216{,}844$ non-increasing $10$-tuples ($w_9 \ge 10 - 9 w_0$) and certifies that $w = (1,1,1,1,1,1,1,1,1,1)$ is the \textbf{unique} surviving $10$-tuple across all $F \ge 0$.
+  \item \textbf{Two-line $5$-subset integer-divisibility closure of $(1^{10})$:} On $(1^{10})$, every $3$-subset $T \subset C$ satisfies $C_3(T) \ge 16$ by \texttt{TM8}. Hence every $5$-subset $S \subset C$ ($10$ triples, each edge in $3$ triples) satisfies
+  \[
+    3\,C_5(S) = \sum_{T \in \binom{S}{3}} C_3(T) \ge 10 \cdot 16 = 160
+    \;\implies\;
+    C_5(S) \ge \left\lceil \frac{160}{3} \right\rceil = 54
+  \]
+  because $C_5(S) \in \Z$ and $160 \equiv 1 \pmod 3$. Summing over all $\binom{10}{5} = 252$ $5$-subsets (each edge of $K_{10}$ in $\binom{8}{3} = 56$ subsets) yields
+  \[
+    56\,C_{10} = \sum_{S \in \binom{C}{5}} C_5(S) \ge 252 \cdot 54 = 13{,}608
+    \;\implies\;
+    C_{10} \ge \frac{13{,}608}{56} = 243 \ge 241,
+  \]
+  contradicting $C_{10} \le 240$ by $+2$ full crossings! Thus $\crnum(K_{4,4,10}) = 324$. \qed
+\end{enumerate}
+
+%=============================================================================
+\section{General Even-Part Horizon Collapse and Exact Structural Barriers}
+\label{sec:horizon-barriers}
+%=============================================================================
+
+\subsection{Proof of Theorem~\ref{thm:horizon-collapse} and Parity Classification}
+Every algebraic and combinatorial core of this section is formalized in \texttt{lean/EvenPartHorizonCollapse.lean} ($12/12$ headline theorems, Lean~4.33.1, zero \texttt{sorryAx}, zero \texttt{native\_decide}) and verified in exact rational/integer arithmetic by \nolinkurl{verifiers/verify_even_part_horizon_collapse.py} ($154\text{ ms}$, zero floats).
+
+\begin{proof}[Proof of Theorem~\ref{thm:horizon-collapse}]
+For any $S \ge 1$ and $r \ge 1$, the Zarankiewicz numbers satisfy the exact even-step identity $(2r - 2)\,Z(S, 2r) = 2r\,Z(S, 2r - 1)$, since $z(2r) = r(r-1)$ and $z(2r - 1) = (r-1)^2$. Summing the $2r$ one-vertex deletions $D - u$ counts $X_0$ exactly $2r$ times, $X_1$ exactly $2r - 1$ times, and $X_2$ exactly $2r - 2$ times:
+\[
+  2r\,X_0 + (2r - 1)\,X_1 + (2r - 2)\,X_2
+  = \sum_{u} \crnum(D - u)
+  \ge 2r\,f(2r - 1)
+  = 2r\,c_0 + 2r(2r - 1)\,c_1 + (2r - 2)\,Z(S, 2r).
+\]
+Substituting $X_1 = f(2r) - L - X_0 - X_2 = c_0 + 2r\,c_1 + Z(S, 2r) - L - X_0 - X_2$ cancels $c_1$ completely and simplifies directly to
+\[
+  X_0 - c_0 \;\ge\; (2r - 1)\,L + \bigl(X_2 - Z(S, 2r)\bigr),
+\]
+proving~\eqref{eq:even-collapse-ineq} with \emph{zero} assumption on $X_0 \ge c_0$! Since $X_2 \ge Z(S, 2r)$, any counterexample ($L \ge 1$) satisfies $2r - 1 \le X_0 - c_0 \le \tau_4(G) - c_0$, whence $2r \ge \max(2, \tau_4(G) - c_0 + 2)$ forces $L \le 0$.
+\end{proof}
+
+\begin{proposition}[Sharpness of $\tau_4$ and Exact Tripartite Parity Classification]
+\leavevmode
+\begin{enumerate}
+  \item In any simple drawing of $G$, every crossing pair of disjoint edges maps injectively to the unordered pair of edges (whose four endpoints form a $C_4$ if $G$ is complete multipartite), so $\crnum_{\max}(G) \le \tau_4(G)$; placing the parts of any complete $t$-partite graph along contiguous disjoint arcs of a circle in generic position attains $\tau_4(G)$ exactly.
+  \item For $K_{l,m,2r}$ ($l, m, r \ge 1$), the $1$-step excess $2r\,H(l,m,2r-1) - 2r\,c_0 - 2r(2r-1)\,c_1 - (2r-2)\,Z(l+m, 2r)$ vanishes if and only if $l, m$ are both even, or $\min(l,m) = 2$, or $l = m = 1$. In particular, for all $m \ge 1$ (even or odd), $K_{2,m,2r}$ collapses at $2r \ge \binom{m}{2} + 2$, whereas $K_{3,3,2r}$ and $K_{3,4,2r}$ carry an intrinsic $+2r$ excess.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Three Exact Structural Barriers to Naive All-$n$ Extensions}
+\begin{enumerate}
+  \item \textbf{Continuous uncoupled-LP phantom on $K_{4,4,2r}$ ($2r \in \{8,\dots,32\}$).} On $w = (1^{2r})$ at $F = 2r - 1$ (where $E_{2r} = 0$ achieves $\crnum = H(4,4,2r) - 1$), the uniform crossing matrix $c_{ij} \equiv \frac{12(r-1)}{2r-1}$ achieves $Z(8, 2r)$ exactly while satisfying every uncoupled bound $Z(8, k)$ for $k \le 2r$, showing that finite uncoupled bounds alone cannot close the gap $2r \in \{8,\dots,32\}$.
+  \item \textbf{Odd-step $+z(S)\,r$ jump.} At odd $n = 2r + 1$, the exact identity $(2r-1)\,Z(S, 2r+1) - (2r+1)\,Z(S, 2r) = z(S)\,r$ replaces~\eqref{eq:even-collapse-ineq} by $2r\,L + (X_2 - Z(S,2r+1)) \le X_0 - c_0 + z(S)\,r$ (for $S = 8, L = 1$: $E_{2r+1} \le F + 10r$), so $1$-vertex deletion alone cannot collapse odd steps unconditionally.
+  \item \textbf{Exact $28$-rotation non-copositivity of $D_8 - 6J$ (Theorem~\ref{thm:d8-barrier}).} Starting from a $7$-rotation witness for $D_6$ (where $z(6) = 6$, and Woodall's $D_6 - 3J$ is non-copositive via $7$ rotations), lifting each $6$-rotation via a $4$-split vertex-cloning construction to $4$ permutations of $\{0,\dots,7\}$ yields $28$ explicit rotations in $S_8 / C_8$ with rational probability weights $y_i \in \frac{1}{616}\Z_{>0}$ (verified in exact integer arithmetic with zero floats in \nolinkurl{verify_even_part_horizon_collapse.py}) satisfying $(D_8 \mathbf{y})_i = \frac{461}{77}$ on all $28$ support points and hence $\mathbf{y}^T D_8 \mathbf{y} = \frac{461}{77} < 6$. Taking integer multiples $N = 616t$ and $N' = 616t + 1$ produces the exact discrete undercuts of Theorem~\ref{thm:d8-barrier}, proving that pairwise Woodall-distance copositivity alone cannot prove $\crnum(K_{8,n}) = Z(8,n)$ or Harborth's conjecture for all $n$.
+\end{enumerate}
+
+%=============================================================================
+\section{Verification Artifacts, Certificate Provenance, and Open Frontier}
+\label{sec:provenance}
+%=============================================================================
+
+All verification artifacts are shipped in the companion archive (\texttt{https://github.com/schulzee/harborth-k44n-woodall-horizon}) with a complete \texttt{SHA256SUMS} manifest:
+\begin{itemize}
+  \item \textbf{Lean~4.33.1 formalizations (\texttt{lean/}):} \texttt{GeneralReversedPairPeeling.lean} ($10$ theorems) and \texttt{EvenPartHorizonCollapse.lean} ($12$ theorems), both pure-kernel (\texttt{0 sorryAx}, \texttt{0 native\_decide}, \texttt{0} custom axioms).
+  \item \textbf{Self-contained Python + C++17 verifiers (\texttt{verifiers/}):}
+  \begin{itemize}
+    \item \nolinkurl{verify_k447_exact_classical_168_unconditional_lrat.py} + \texttt{k447\_certify\_bb.cpp} ($35/35$ \texttt{lrat-check} + $605{,}272$ B\&B proofs);
+    \item \nolinkurl{verify_k448_exact_classical_212_unconditional.py} (zero new SAT, $17.5\text{ s}$);
+    \item \nolinkurl{verify_k449_highF_and_k4410.py} ($168/168$ \texttt{lrat-check} proofs, $49{,}179\text{ MB}$, exact-integer duals closing $K_{4,4,9}$ for $F \ge 9$ and $K_{4,4,10} = 324$);
+    \item \nolinkurl{verify_k449_lowF_exact_int.py} + \texttt{k449\_certify\_bb.cpp} (exact zero-float \texttt{\_\_int128} Stage-0/1/2 certification of all $15{,}645$ $(F,\text{orbit})$ pairs for $K_{4,4,9}$, $F \in \{0,\dots,8\}$);
+    \item \nolinkurl{verify_even_part_horizon_collapse.py} ($4/4$ exact-integer checks including the $28$-rotation $461/77 < 6$ witness, $154\text{ ms}$).
+  \end{itemize}
+  \item \textbf{Archived certificates and logs (\texttt{certs/}, \texttt{logs/}):} Preserved integer PSD factor \texttt{BintT.bin} ($5040 \times 169$ \texttt{int32}, \texttt{computed\_M\_PSD = 16783032}), \texttt{prow0.bin}, compiler version, SHA-256 hashes, and complete unbroken verification logs.
+  \item \textbf{Explicit provenance boundary:} The shipped scripts replay from scratch all $K_{4,4,7}$--$K_{4,4,10}$ proofs, all $203$ new \texttt{lrat-check} certificates ($35 + 168$), all exact-integer duals, all geodesic drawings, the $12{,}752$-orbit $\F_2$ classification, the $12{,}703{,}320$-pair \texttt{\_\_int128} PSD check, and all $15{,}645$ low-$F$ orbits. Upstream tables and theorems from $K_{4,4,4}$--$K_{4,4,6}$ ($\Phi_{\mathrm{free}}$, $\mathrm{min\_cr\_S}$, $m_4$, \texttt{WMAX\_CAP\_BY\_W1}, \texttt{K344\_SPECS\_BY\_W1}, and the Drawing-to-CNF reduction) are imported from the shipped upstream modules of~\cite{Sch26a} rather than replayed in the $K_{4,4,9}$ scripts.
+\end{itemize}
+
+\paragraph{Open frontier.}
+With $\crnum(K_{4,4,n}) = H(4,4,n)$ unconditionally settled through $n = 10$ (the entire classical Woodall bipartite horizon) and even-part collapse proved unconditionally for all $2r \ge 34$ given Zarankiewicz's conjecture on $K_{8,n}$, the remaining obstacles toward Harborth's conjecture for all $K_{4,4,n}$ are sharply isolated: (1) resolving Zarankiewicz's conjecture $\crnum(K_{8,n}) = Z(8,n)$ beyond $n = 10$ (which Theorem~\ref{thm:d8-barrier} shows requires $3$-body or topological information beyond pairwise Woodall distances), and (2) bridging the finite even gap $2r \in \{12, 14, \dots, 32\}$ and the odd-step $+10r$ excess.
+
+\begin{thebibliography}{9}
+\bibitem{Har71}
+H.~Harborth, \emph{Parity of numbers of crossings for complete $n$-partite graphs}, Math.\ Slovaca \textbf{26} (1976), 77--95 (conjecture stated in 1971).
+
+\bibitem{Kle70}
+D.~J.~Kleitman, \emph{The crossing number of $K_{5,n}$}, J.\ Combin.\ Theory \textbf{9} (1970), 315--323.
+
+\bibitem{Sch26a}
+T.~Schulze, \emph{Unconditional Exact Classical Crossing Numbers of $K_{4,4,4}$, $K_{4,4,5}$, and $K_{4,4,6}$ via Good-Drawing Rotation-System LRAT Proofs and Exact Integer Primal--Dual Linear Programming}, companion preprint and archive, \url{https://github.com/schulzee/harborth-k444-k446}, December 2026.
+
+\bibitem{Woo93}
+D.~R.~Woodall, \emph{Cyclic-order graphs and Zarankiewicz's crossing-number conjecture}, J.\ Graph Theory \textbf{17} (1993), no.~6, 657--671.
+\end{thebibliography}
+
+\end{document}
