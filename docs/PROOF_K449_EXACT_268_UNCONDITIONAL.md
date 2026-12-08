@@ -1,9 +1,9 @@
 # Unconditional Exact Classical Crossing Number of $K_{4,4,9}$
 
 **Theorem.** *The classical topological crossing number of the complete tripartite graph $K_{4,4,9}$ on the sphere $S^2$ equals Harborth's conjectured value:*
-$$\operatorname{cr}(K_{4,4,9}) \;=\; 268 \;=\; H(4,4,9).$$
+$$\mathrm{cr}(K_{4,4,9}) \;=\; 268 \;=\; H(4,4,9).$$
 
-**Context:** This proof builds directly on the classical exact value $\operatorname{cr}(K_{8,9}) = Z(8,9) = 192$ (from Woodall 1993 via $\operatorname{cr}(K_{7,9}) = 144 \implies \operatorname{cr}(K_{8,9}) \ge \lceil \frac{8}{6} \cdot 144 \rceil = 192$) together with our `[1-ref]` General Reversed-Pair Peeling Theorem (`#124`), `#127` ($\operatorname{cr}(K_{4,4,7}) = 168$), and `#128` ($\operatorname{cr}(K_{4,4,8}) = 212$). Together with the immediate companion theorem $\operatorname{cr}(K_{4,4,10}) = 324$, it pushes the unconditional classical exact crossing-number frontier of $K_{4,4,n}$ all the way to the true Woodall (1993) bipartite horizon $n = 10$.
+**Context:** This proof builds directly on the classical exact value $\mathrm{cr}(K_{8,9}) = Z(8,9) = 192$ (from Woodall 1993 via $\mathrm{cr}(K_{7,9}) = 144 \implies \mathrm{cr}(K_{8,9}) \ge \lceil \frac{8}{6} \cdot 144 \rceil = 192$) together with our `[1-ref]` General Reversed-Pair Peeling Theorem (`#124`), `#127` ($\mathrm{cr}(K_{4,4,7}) = 168$), and `#128` ($\mathrm{cr}(K_{4,4,8}) = 212$). Together with the immediate companion theorem $\mathrm{cr}(K_{4,4,10}) = 324$, it pushes the unconditional classical exact crossing-number frontier of $K_{4,4,n}$ all the way to the true Woodall (1993) bipartite horizon $n = 10$.
 
 **Status & Epistemic Notice:** `PROVED` **`[1-ref]`** (Astra 6.2 Round-1 [`REFEREE_K449_K4410_UNCONDITIONAL_ASTRA.md`](REFEREE_K449_K4410_UNCONDITIONAL_ASTRA.md) + Round-2 [`REFEREE_K449_K4410_UNCONDITIONAL_R2_ASTRA.md`](REFEREE_K449_K4410_UNCONDITIONAL_R2_ASTRA.md): **`ACCEPT WITH MINOR REPAIRS`** — all 3 final comment-only repairs applied). Generated and verified with AI assistance; zero human peer review yet. Independent human verification is encouraged.  
 **Zero-`[SS]` / Zero-`atlas6` / Zero-Float Proof Chain:** Uses **zero** unrefereed 2026 preprints, **zero** `atlas6.json`, and **zero** floating-point trust: every new SAT bound is independently verified by `lrat-check` (`168/168`), every LP / Chvátal–Gomory dual bound is certified in exact Python integer arithmetic, and every Stage-0 / Stage-1 / Stage-2 PSD and branch-and-bound pruning step is verified in exact checked `__int128` / `int64` integer arithmetic with explicit runtime domain bounds and zero signed-shift UB.
@@ -19,37 +19,37 @@ $$\operatorname{cr}(K_{4,4,9}) \;=\; 268 \;=\; H(4,4,9).$$
 ## 1. Dependencies
 
 1. **Classical Published Literature:**
-   - **Kleitman (1970):** $\operatorname{cr}(K_{4,4}) = 4$ and $\operatorname{cr}(K_{k,8}) = Z(k,8) = 12, 24, 48, 72$ for $k = 3, 4, 5, 6$.
-   - **Woodall (1993):** $\operatorname{cr}(K_{7,7}) = 81$ and $\operatorname{cr}(K_{7,9}) = 144$, whence exact 1-vertex-deletion averaging yields $\operatorname{cr}(K_{7,8}) = 108$, $\operatorname{cr}(K_{8,8}) = 144$, and
-     $$\operatorname{cr}(K_{8,9}) \;\ge\; \left\lceil \frac{8}{6} \cdot 144 \right\rceil \;=\; 192 \;=\; Z(8,9),$$
+   - **Kleitman (1970):** $\mathrm{cr}(K_{4,4}) = 4$ and $\mathrm{cr}(K_{k,8}) = Z(k,8) = 12, 24, 48, 72$ for $k = 3, 4, 5, 6$.
+   - **Woodall (1993):** $\mathrm{cr}(K_{7,7}) = 81$ and $\mathrm{cr}(K_{7,9}) = 144$, whence exact 1-vertex-deletion averaging yields $\mathrm{cr}(K_{7,8}) = 108$, $\mathrm{cr}(K_{8,8}) = 144$, and
+     $$\mathrm{cr}(K_{8,9}) \;\ge\; \left\lceil \frac{8}{6} \cdot 144 \right\rceil \;=\; 192 \;=\; Z(8,9),$$
      plus Woodall's cyclic-rotation distance lower bound $c_{uv}(D) \ge d_{\mathrm{Woodall}}(\pi_u, \pi_v)$ on $K_{2,8}$.
 2. **Upstream Unconditional Results (`neon/harborth/`, `[1-ref]`):**
    - **Drawing-to-CNF Reduction (`release_k444_k446/docs/DRAWING_TO_CNF_REDUCTION_PROOF.md`):** $C_4$ single-crossing lemma (yielding exact crossing counts on $K_{2,2}$ and $w_2 = 0$ in every good spherical drawing) and Lemma `J1`.
-   - **`#47`/`#61`/`#79`/`#107`/`#111` (`[1-ref]` LRAT-verified):** $C_8$ slot-topology scan + `#45` copositivity, $\Phi_{\mathrm{free}}$, $\mathrm{min\_cr\_S}[0..16]$, $\operatorname{cr}(K_{1,4,4}) \ge 12$ ($w_i \le \min(8, F)$), $\operatorname{cr}(K_{4,4,4}) = 60$, $\operatorname{cr}(K_{4,4,5}) = 92$, $\operatorname{cr}(K_{4,4,6}) = 124$, `WMAX_CAP_BY_W1[4..9]`, and `K344_SPECS_BY_W1[4..9]`.
+   - **`#47`/`#61`/`#79`/`#107`/`#111` (`[1-ref]` LRAT-verified):** $C_8$ slot-topology scan + `#45` copositivity, $\Phi_{\mathrm{free}}$, $\mathrm{min\_cr\_S}[0..16]$, $\mathrm{cr}(K_{1,4,4}) \ge 12$ ($w_i \le \min(8, F)$), $\mathrm{cr}(K_{4,4,4}) = 60$, $\mathrm{cr}(K_{4,4,5}) = 92$, $\mathrm{cr}(K_{4,4,6}) = 124$, `WMAX_CAP_BY_W1[4..9]`, and `K344_SPECS_BY_W1[4..9]`.
    - **`#124` (`[1-ref]` + Lean 4.33.1):** General Reversed-Pair Peeling Theorem.
-   - **`#127` (`[1-ref]` `PROOF_K447_EXACT_168_UNCONDITIONAL.md`):** Unconditional $\operatorname{cr}(K_{4,4,7}) = 168$ and the five `35/35` `lrat-check`-verified uncoupled $K_{3,4,4}$ triple bounds: $(1,1,1) \ge 13$, $(2,1,1) \ge 15$, $(2,2,1) \ge 17$, $(2,2,2) \ge 19$, $(3,1,1) \ge 17$.
-   - **`#128` (`[1-ref]` `PROOF_K448_EXACT_212_UNCONDITIONAL.md`):** Unconditional $\operatorname{cr}(K_{4,4,8}) = 212$.
+   - **`#127` (`[1-ref]` `PROOF_K447_EXACT_168_UNCONDITIONAL.md`):** Unconditional $\mathrm{cr}(K_{4,4,7}) = 168$ and the five `35/35` `lrat-check`-verified uncoupled $K_{3,4,4}$ triple bounds: $(1,1,1) \ge 13$, $(2,1,1) \ge 15$, $(2,2,1) \ge 17$, $(2,2,2) \ge 19$, $(3,1,1) \ge 17$.
+   - **`#128` (`[1-ref]` `PROOF_K448_EXACT_212_UNCONDITIONAL.md`):** Unconditional $\mathrm{cr}(K_{4,4,8}) = 212$.
 
 ---
 
 ## 2. Upper Bound, Decomposition, and Reversed-Pair Peeling
 
-### 2.1 Explicit Upper Bound $\operatorname{cr}(K_{4,4,9}) \le 268$
+### 2.1 Explicit Upper Bound $\mathrm{cr}(K_{4,4,9}) \le 268$
 Section 1 of [`verify_k449_highF_and_k4410.py`](scripts/verify_k449_highF_and_k4410.py) constructs an explicit 17-vertex 3D integer spherical geodesic embedding of $K_{4,4,9}$ on $S^2$ ($A$ near $(\pm M, 0, 0)$, $B$ near $(0, \pm M, 0)$, $C$ split $5 + 4$ near $(0, 0, \pm M)$ with $M = 10^5$) and certifies in pure integer arithmetic that all $\binom{17}{3} = 680$ vertex triples are strictly non-coplanar and all `2,952` disjoint edge pairs intersect cleanly in **exactly 268 strictly distinct rays** (`5 ms`).
 
 ### 2.2 Crossing Decomposition and $c_{ij} \ge 1$
-Let $D$ be any good spherical drawing of $K_{4,4,9}$ with $\operatorname{cr}(D) \le 267$. Write:
-- $X_{AB} = \operatorname{cr}_D(K_{4,4}) = 4 + F$ with $F \ge 0$ (by Kleitman's $\operatorname{cr}(K_{4,4}) = 4$);
-- for each $v_i \in C$ ($i = 0, \dots, 8$), let $m_i = \operatorname{cr}_D(E(v_i, A \cup B), E(A, B)) = 8 - w_i$, ordered so $w_0 \ge w_1 \ge \dots \ge w_8$, where $\operatorname{cr}(K_{1,4,4}) \ge 12$ gives $w_i \le \min(8, F)$;
-- $W_9 = \sum_{i=0}^8 w_i$ and $C_9 = \sum_{0 \le i < j \le 8} c_{ij} = 192 + E_9$ with $E_9 \ge 0$ (by Woodall's $\operatorname{cr}(K_{8,9}) = 192$).
+Let $D$ be any good spherical drawing of $K_{4,4,9}$ with $\mathrm{cr}(D) \le 267$. Write:
+- $X_{AB} = \mathrm{cr}_D(K_{4,4}) = 4 + F$ with $F \ge 0$ (by Kleitman's $\mathrm{cr}(K_{4,4}) = 4$);
+- for each $v_i \in C$ ($i = 0, \dots, 8$), let $m_i = \mathrm{cr}_D(E(v_i, A \cup B), E(A, B)) = 8 - w_i$, ordered so $w_0 \ge w_1 \ge \dots \ge w_8$, where $\mathrm{cr}(K_{1,4,4}) \ge 12$ gives $w_i \le \min(8, F)$;
+- $W_9 = \sum_{i=0}^8 w_i$ and $C_9 = \sum_{0 \le i < j \le 8} c_{ij} = 192 + E_9$ with $E_9 \ge 0$ (by Woodall's $\mathrm{cr}(K_{8,9}) = 192$).
 
 Then the total crossing count is
-$$\operatorname{cr}(D) \;=\; (4 + F) + (72 - W_9) + (192 + E_9) \;=\; 268 + F - W_9 + E_9 \;\le\; 267 \;\Longleftrightarrow\; E_9 \;\le\; W_9 - F - 1,$$
+$$\mathrm{cr}(D) \;=\; (4 + F) + (72 - W_9) + (192 + E_9) \;=\; 268 + F - W_9 + E_9 \;\le\; 267 \;\Longleftrightarrow\; E_9 \;\le\; W_9 - F - 1,$$
 which in particular forces $W_9 \ge F + 1$ (since $E_9 \ge 0$).
 
 By `#124` (General Reversed-Pair Peeling) at $(l, m, n) = (4, 4, 9)$, if any pair $i \ne j$ in $C$ satisfies $c_{ij}(D) = 0$, then
-$$\operatorname{cr}(D) \;\ge\; \operatorname{cr}(K_{4,4,7}) + (9 - 2)\,z(8) + 4\,z(4) + 4\,z(4) \;=\; 168 + 7 \cdot 12 + 8 + 8 \;=\; 268,$$
-contradicting $\operatorname{cr}(D) \le 267$. Hence **$c_{ij}(D) \ge 1$ for every $0 \le i < j \le 8$**.
+$$\mathrm{cr}(D) \;\ge\; \mathrm{cr}(K_{4,4,7}) + (9 - 2)\,z(8) + 4\,z(4) + 4\,z(4) \;=\; 168 + 7 \cdot 12 + 8 + 8 \;=\; 268,$$
+contradicting $\mathrm{cr}(D) \le 267$. Hence **$c_{ij}(D) \ge 1$ for every $0 \le i < j \le 8$**.
 
 ---
 
@@ -101,9 +101,9 @@ Rather than trusting any floating-point SDP/QP bound, [`verify_k449_lowF_exact_i
 
 ### 4.2 Calibration, Non-Vacuousness, and Lossless Exact-Integer $K_9$ Dual Filter
 - **Calibration (`2A`):** C++ `compute_all_a(rA, rB, x_mask)` exact $\min a(x)$ matches CaDiCaL `RotationEncoder((1,4,4))` across 9 representative core orbits (one per $w_1 \in \{4,\dots,12\}$).
-- **Non-vacuousness (`2B`):** On $F = 0$, orbit `0`, setting `req = 193` emits an exact star-level rotation relaxation witness with `wit_c == 192`, while `req = 192` is proved $\ge 192$ (geometric drawing realizability at $\operatorname{cr} = 268$ is independently established by Section 2.1's 3D integer spherical geodesic embedding).
+- **Non-vacuousness (`2B`):** On $F = 0$, orbit `0`, setting `req = 193` emits an exact star-level rotation relaxation witness with `wit_c == 192`, while `req = 192` is proved $\ge 192$ (geometric drawing realizability at $\mathrm{cr} = 268$ is independently established by Section 2.1's 3D integer spherical geodesic embedding).
 - **Lossless exact-integer $K_9$ LP filter:**
-  - *Exact lower bound $w_8 \ge -39$ ($m_i \le 47$):* By `#128` ($\operatorname{cr}(K_{4,4,8}) = 212$), the 8-vertex subdrawing on $\{v_0, \dots, v_7\}$ satisfies $C_8 \ge 144 + W_8 - F$. Adding $\sum_{i=0}^7 c_{i8} \ge 8$ (by Reversed-Pair Peeling $c_{ij} \ge 1$) yields $C_9 \ge 152 + W_9 - w_8 - F$. Comparing against the counterexample ceiling $C_9 \le 191 + W_9 - F$ gives $-w_8 \le 39$, i.e. **$w_i \ge -39$ ($m_i \le 47 < 48$)** for every $i$ and every $F \ge 0$.
+  - *Exact lower bound $w_8 \ge -39$ ($m_i \le 47$):* By `#128` ($\mathrm{cr}(K_{4,4,8}) = 212$), the 8-vertex subdrawing on $\{v_0, \dots, v_7\}$ satisfies $C_8 \ge 144 + W_8 - F$. Adding $\sum_{i=0}^7 c_{i8} \ge 8$ (by Reversed-Pair Peeling $c_{ij} \ge 1$) yields $C_9 \ge 152 + W_9 - w_8 - F$. Comparing against the counterexample ceiling $C_9 \le 191 + W_9 - F$ gives $-w_8 \le 39$, i.e. **$w_i \ge -39$ ($m_i \le 47 < 48$)** for every $i$ and every $F \ge 0$.
   - *Exact $W_9$ ceiling:* Averaging `#128` ($C_8 \ge 144 + W_8 - F$) over all 9 8-subsets gives $7(192+E_9) \ge 9 \cdot 144 + 8 W_9 - 9F \implies W_9 \le 41 + 2F$, while averaging `#127`'s uncoupled $W_7 - E_7 \le 9$ over all 36 7-subsets gives $21(192+E_9) \ge 36 \cdot 99 + 28 W_9 \implies W_9 \le \lfloor (447 - 21F)/7 \rfloor$.
   - For every $(F, w_1, w_2)$, [`verify_k449_lowF_exact_int.py`](scripts/verify_k449_lowF_exact_int.py) losslessly enumerates all non-increasing 9-tuples with $W_9 \in [F+1, \min(41+2F, \lfloor(447-21F)/7\rfloor)]$, $w_0 \le \min(\mathrm{WMAX\_CAP}(w_1), F)$ (and $\le \min(8, F)$ for $w_1 \ge 10$), and $w_8 \ge \max(-40, F+1-8w_0)$ (strictly including all $w_8 \ge -39$). Every eliminated tuple and every suffix/prefix lower bound `sub_lb[0..8]`, `pre_lb[0..9]` passed to C++ is certified in exact Python integer arithmetic using `TM8`, `#127`/`#128`, $Z(8,9) = 192$, and $c_{ij} \ge 1$.
 
@@ -111,7 +111,7 @@ Rather than trusting any floating-point SDP/QP bound, [`verify_k449_lowF_exact_i
 - **Stage 1 (Exact `__int128` PSD/QP Orbit Closure):** For each core orbit, uses float Frank–Wolfe solely as an untrusted hint to propose a rational scalar $\lambda = \ell_n / \ell_d$ and integer vector $v_{\mathrm{int}} \in \mathbb{Z}^{169}$, then verifies in 100% exact `__int128` arithmetic over all $5,040$ rotations that
   $$X_{AB} + \sum_{i=0}^8 a(x_i) + \max\!\left(192,\;\sum_{0 \le i < j \le 8} \max(d_{\mathrm{Woodall}}(x_i, x_j), 1)\right) \;\ge\; 268$$
   for *every* rotation 9-tuple $(x_0,\dots,x_8)$ simultaneously — closing **`14,011` of `15,645` `(F, orbit)` pairs (`89.6%`) in zero B&B nodes**!
-- **Stage 2 (Exact Integer 9-Vertex Star-Level B&B):** For the remaining `1,541` `(F, orbit)` pairs and all surviving weight 9-tuples, proves no drawing-compatible rotation 9-tuple and crossing matrix $(c_{st})$ satisfies $a(x_s) \le 8 - w_s$, $c_{st} \ge \max(d_{\mathrm{Woodall}}(x_s,x_t), L[s][t])$, prefix/suffix bounds `pre_lb`/`sub_lb`, and $\sum c_{st} < \operatorname{req}_c$, using exact `Aut(core)` symmetry breaking on slot `0`, equal-weight block propagation, exact antipodal bounds, and checked `__int128`-verified PSD pruning with exact reduced-cost child filtering (all products with $2S = 512$ promoted to `__int128` prior to multiplication; zero signed bitshifts; explicit runtime bounds on untrusted hint weights `sum(w_val) <= 2560` and `B_int` entries `<= 65,536`).
+- **Stage 2 (Exact Integer 9-Vertex Star-Level B&B):** For the remaining `1,541` `(F, orbit)` pairs and all surviving weight 9-tuples, proves no drawing-compatible rotation 9-tuple and crossing matrix $(c_{st})$ satisfies $a(x_s) \le 8 - w_s$, $c_{st} \ge \max(d_{\mathrm{Woodall}}(x_s,x_t), L[s][t])$, prefix/suffix bounds `pre_lb`/`sub_lb`, and $\sum c_{st} < \mathrm{req}_c$, using exact `Aut(core)` symmetry breaking on slot `0`, equal-weight block propagation, exact antipodal bounds, and checked `__int128`-verified PSD pruning with exact reduced-cost child filtering (all products with $2S = 512$ promoted to `__int128` prior to multiplication; zero signed bitshifts; explicit runtime bounds on untrusted hint weights `sum(w_val) <= 2560` and `B_int` entries `<= 65,536`).
 
 ---
 
@@ -179,4 +179,4 @@ OMP_NUM_THREADS=1 tools/venv/bin/python -B -O neon/harborth/scripts/verify_k449_
   TOTAL: 15,645 (F, orbit) pairs (LP/trivial=93, S1_PSD=14,011, S2_BB=1,541), 6,132,936 proofs, 841,587,144 B&B nodes, 0 witnesses, 1077.6s wall!
 ```
 
-Combining Section 3 ($F \ge 9$) and Section 4 ($F \in \{0,\dots,8\}$) completes the unconditional classical proof of $\operatorname{cr}(K_{4,4,9}) = 268 = H(4,4,9)$. $\square$
+Combining Section 3 ($F \ge 9$) and Section 4 ($F \in \{0,\dots,8\}$) completes the unconditional classical proof of $\mathrm{cr}(K_{4,4,9}) = 268 = H(4,4,9)$. $\square$

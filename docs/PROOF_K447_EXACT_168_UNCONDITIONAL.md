@@ -1,7 +1,7 @@
 # Unconditional Exact Classical Crossing Number of $K_{4,4,7}$
 
 **Theorem.** *The classical topological crossing number of the complete tripartite graph $K_{4,4,7}$ on the sphere $S^2$ equals Harborth's conjectured value:*
-$$\operatorname{cr}(K_{4,4,7}) \;=\; 168 \;=\; H(4,4,7).$$
+$$\mathrm{cr}(K_{4,4,7}) \;=\; 168 \;=\; H(4,4,7).$$
 
 **Status & Epistemic Notice:** `PROVED` **`[1-ref]`** (Astra 6.2 Audit [`REFEREE_K447_EXACT_168_UNCONDITIONAL_ASTRA.md`](REFEREE_K447_EXACT_168_UNCONDITIONAL_ASTRA.md): `ACCEPT WITH MINOR REPAIRS`; all 6 required repairs applied and re-verified). Generated and verified with AI assistance; zero human peer review yet. Independent human verification is encouraged.  
 **Zero-`[SS]` / Zero-`atlas6` / Zero-Float Proof Chain:** Uses **zero** unrefereed 2026 preprints (zero `[SS]`), **zero** `atlas6.json` dependencies, **zero** 7-apex SAT calls, and **zero** floating-point assumptions (HiGHS is used strictly as an untrusted dual hint oracle; every LP lower bound is certified in exact Python `int` arithmetic, every new SAT deduction is verified by `lrat-check`, and every star-level branch-and-bound proof executes in 100% exact integer C++ arithmetic). Note that the standalone verifier verifies all new $K_{4,4,7}$ proof obligations and imports the upstream `[1-ref]` tables/results listed in Section 1 without re-running their separate verifier suites.
@@ -17,47 +17,47 @@ $$\operatorname{cr}(K_{4,4,7}) \;=\; 168 \;=\; H(4,4,7).$$
 Every upstream input used in this proof is either classical published literature or already unconditionally LRAT-certified / Lean-verified inside `neon/harborth/`:
 
 1. **Classical Literature:**
-   - **Kleitman (1970):** $\operatorname{cr}(K_{3,3}) = 1$, $\operatorname{cr}(K_{4,4}) = 4$, and $\operatorname{cr}(K_{k,8}) = Z(k,8) = 12, 24, 48, 72$ for $k = 3, 4, 5, 6$.
-   - **Woodall (1993):** $\operatorname{cr}(K_{7,8}) = Z(7,8) = 108$, together with the exact cyclic-rotation distance lower bound on $K_{2,8}$: for any good drawing of $K_{2,8}$ whose two degree-8 apices $u, v$ have cyclic rotations $\pi_u, \pi_v \in Z_8 := S_8 / C_8$, the number of crossings between their incident stars satisfies
+   - **Kleitman (1970):** $\mathrm{cr}(K_{3,3}) = 1$, $\mathrm{cr}(K_{4,4}) = 4$, and $\mathrm{cr}(K_{k,8}) = Z(k,8) = 12, 24, 48, 72$ for $k = 3, 4, 5, 6$.
+   - **Woodall (1993):** $\mathrm{cr}(K_{7,8}) = Z(7,8) = 108$, together with the exact cyclic-rotation distance lower bound on $K_{2,8}$: for any good drawing of $K_{2,8}$ whose two degree-8 apices $u, v$ have cyclic rotations $\pi_u, \pi_v \in Z_8 := S_8 / C_8$, the number of crossings between their incident stars satisfies
      $$c_{uv}(D) \;\ge\; d_{\mathrm{Woodall}}(\pi_u, \pi_v),$$
      where $d_{\mathrm{Woodall}}(\pi_u, \pi_v)$ is the graph distance in the adjacent-transposition Cayley graph of cyclic permutations $Z_8$ between $\pi_u$ and the mirror reversal $\pi_v^{-1}$ ($0 \le d_{\mathrm{Woodall}} \le 12$, with $d_{\mathrm{Woodall}}(\pi, \pi) = 12$ and $d_{\mathrm{Woodall}}(\pi, \pi^{-1}) = 0$).
 2. **Upstream `[1-ref]` Unconditional LRAT & Pure-Math Results (`neon/harborth/release_k444_k446/` & `ADVANCES.md` — imported, not re-verified by the $K_{4,4,7}$ script):**
    - **Drawing-to-CNF Reduction (`release_k444_k446/docs/DRAWING_TO_CNF_REDUCTION_PROOF.md`):** Establishes the $C_4$ single-crossing lemma (every $K_{2,2}$ in a good spherical drawing has at most one crossing, hence exact crossing count equals mod-2 parity and $w_2 = 0$) and Lemma `J1`, justifying exact crossing-count pinning in the pure `s2-j1` SAT encodings.
    - **`#47` / `#79` (`verify_upstream_zero_atlas6_lrat.py`, Secs 1–3, 188/188 LRAT + `C_8` slot-topology scan):**
-     - $\operatorname{cr}(K_{1,4,4}) \ge 12$, implying $w_i := 8 - m_i \le F := X_{AB} - 4$ for every apex $i \in C$ (and trivially $w_i \le 8$ since $m_i \ge 0$).
+     - $\mathrm{cr}(K_{1,4,4}) \ge 12$, implying $w_i := 8 - m_i \le F := X_{AB} - 4$ for every apex $i \in C$ (and trivially $w_i \le 8$ since $m_i \ge 0$).
      - Uncoupled ($X_{AB}$-free) $K_{2,4,4}$ curve $\Phi_{\mathrm{free}}(0..12) = [0, 0, 0, 1, 2, 3, 4, 5, 7, 10, 11, 13, 16]$, meaning $w_i + w_j > \Phi_{\mathrm{free}}(e) \implies c_{ij} \ge e + 1$.
      - Coupled $K_{2,4,4}$ curves $\Phi_{j_1}[F](0..12)$ for $F = X_{AB} - 4 \in \{0,\dots,6\}$ (valid for all good drawings with $X_{AB} \le 4 + F$).
    - **`#61` (`verify_upstream_zero_atlas6_lrat.py`, Sec 4, 28/28 LRAT + `#45` copositivity $S_3$ reduction):**
-     - $\operatorname{cr}(K_{4,4,4}) = 60$, uncoupled $K_{4,4,4}$ floor table $\mathrm{min\_cr\_S}[0..16] = [24,25,25,25,26,27,30,30,32,32,32,33,35,35,36,36,36]$, and quadratic tail $24 + \max(17, \lceil 3 W^2 / 64 \rceil)$ for $W \ge 17$.
-   - **`#111` (`verify_k445_exact_classical_92_unconditional_lrat.py` + `verify_k445_f6_lrat.py`):** $\operatorname{cr}(K_{4,4,5}) = 92$.
-   - **`#107` (`verify_k446_exact_classical_124_unconditional_lrat.py`):** $\operatorname{cr}(K_{4,4,6}) = 124$, together with the 945-orbit pure `s2-j1` LRAT-certified core-orbit bounds `WMAX_CAP_BY_W1[4..9] = {4:0, 5:1, 6:2, 7:3, 8:4, 9:4}` and `K344_SPECS_BY_W1[4..9]`.
+     - $\mathrm{cr}(K_{4,4,4}) = 60$, uncoupled $K_{4,4,4}$ floor table $\mathrm{min\_cr\_S}[0..16] = [24,25,25,25,26,27,30,30,32,32,32,33,35,35,36,36,36]$, and quadratic tail $24 + \max(17, \lceil 3 W^2 / 64 \rceil)$ for $W \ge 17$.
+   - **`#111` (`verify_k445_exact_classical_92_unconditional_lrat.py` + `verify_k445_f6_lrat.py`):** $\mathrm{cr}(K_{4,4,5}) = 92$.
+   - **`#107` (`verify_k446_exact_classical_124_unconditional_lrat.py`):** $\mathrm{cr}(K_{4,4,6}) = 124$, together with the 945-orbit pure `s2-j1` LRAT-certified core-orbit bounds `WMAX_CAP_BY_W1[4..9] = {4:0, 5:1, 6:2, 7:3, 8:4, 9:4}` and `K344_SPECS_BY_W1[4..9]`.
    - **`#124` (`PROOF_GENERAL_REVERSED_PAIR_PEELING.md` + Lean 4.33.1 `GeneralReversedPairPeeling.lean`):** General Reversed-Pair Peeling Theorem for all $K_{l,m,n}$ (algebraic identities and cycle-lune inequality formalized in Lean 4.33.1; geometric lune/disjointness crossing decomposition and Kleitman base proved in prose).
 
 ---
 
 ## 2. Decomposition & Upper Bound
 
-### 2.1 Explicit Upper Bound $\operatorname{cr}(K_{4,4,7}) \le 168$
+### 2.1 Explicit Upper Bound $\mathrm{cr}(K_{4,4,7}) \le 168$
 Section 1 of the standalone verifier constructs an explicit 15-vertex 3D integer spherical geodesic embedding of $K_{4,4,7}$ on $S^2$ (with $M = 10^5$, $A$ near $(\pm M, 0, 0)$, $B$ near $(0, \pm M, 0)$, and $C$ split 4+3 near $(0, 0, \pm M)$). Using exact integer determinants and cross products (zero floating point), it verifies:
 - All $\binom{15}{3} = 455$ vertex triples are strictly non-coplanar ($\det \ne 0$), guaranteeing all 72 geodesic edges have length strictly less than $\pi$ and no vertex lies on a non-incident arc.
 - All 1,920 disjoint edge pairs intersect cleanly in **exactly 168 strictly distinct rays** (no triple crossings).
 
-Hence $\operatorname{cr}(K_{4,4,7}) \le 168$.
+Hence $\mathrm{cr}(K_{4,4,7}) \le 168$.
 
 ### 2.2 Standard Crossing Partition and Reversed-Pair Peeling ($c_{ij} \ge 1$)
-Let $D$ be any good drawing of $K_{4,4,7}$ on $S^2$ with tripartition $(A, B, C)$, $|A|=|B|=4$, $|C|=7$, and assume for contradiction that $\operatorname{cr}(D) \le 167$.
+Let $D$ be any good drawing of $K_{4,4,7}$ on $S^2$ with tripartition $(A, B, C)$, $|A|=|B|=4$, $|C|=7$, and assume for contradiction that $\mathrm{cr}(D) \le 167$.
 
 Partition the crossings of $D$ into three disjoint sectors:
-$$\operatorname{cr}(D) \;=\; X_{AB} + \sum_{i=0}^{6} m_i + C_7,$$
-where $X_{AB} := \operatorname{cr}(D|_{A \cup B}) \ge 4$ (Kleitman), $m_i$ is the number of crossings between edges of the star $S_i$ ($i \in C$) and $E(A, B)$, and $C_7 := \sum_{0 \le i < j \le 6} c_{ij} \ge Z(7, 8) = 108$ (Woodall). Writing $F := X_{AB} - 4 \ge 0$, $w_i := 8 - m_i \le \min(8, F)$ (sorted $w_0 \ge w_1 \ge \dots \ge w_6$), $W_7 := \sum_{i=0}^6 w_i$, and $E_7 := C_7 - 108 \ge 0$, we have:
-$$\operatorname{cr}(D) \;=\; (4 + F) + (56 - W_7) + (108 + E_7) \;=\; 168 + F - (W_7 - E_7).$$
-Thus $\operatorname{cr}(D) \le 167$ is equivalent to:
-$$W_7 - E_7 \;\ge\; F + 1 \quad\Longleftrightarrow\quad C_7 \;\le\; 107 + W_7 - F \quad(\text{i.e., } C_7 < \operatorname{req} := 108 + W_7 - F).$$
+$$\mathrm{cr}(D) \;=\; X_{AB} + \sum_{i=0}^{6} m_i + C_7,$$
+where $X_{AB} := \mathrm{cr}(D|_{A \cup B}) \ge 4$ (Kleitman), $m_i$ is the number of crossings between edges of the star $S_i$ ($i \in C$) and $E(A, B)$, and $C_7 := \sum_{0 \le i < j \le 6} c_{ij} \ge Z(7, 8) = 108$ (Woodall). Writing $F := X_{AB} - 4 \ge 0$, $w_i := 8 - m_i \le \min(8, F)$ (sorted $w_0 \ge w_1 \ge \dots \ge w_6$), $W_7 := \sum_{i=0}^6 w_i$, and $E_7 := C_7 - 108 \ge 0$, we have:
+$$\mathrm{cr}(D) \;=\; (4 + F) + (56 - W_7) + (108 + E_7) \;=\; 168 + F - (W_7 - E_7).$$
+Thus $\mathrm{cr}(D) \le 167$ is equivalent to:
+$$W_7 - E_7 \;\ge\; F + 1 \quad\Longleftrightarrow\quad C_7 \;\le\; 107 + W_7 - F \quad(\text{i.e., } C_7 < \mathrm{req} := 108 + W_7 - F).$$
 
 **Lemma 2.1 ($c_{ij} \ge 1$ for all $i \ne j$).** *Every pair of distinct vertices $i, j \in C$ satisfies $c_{ij}(D) \ge 1$.*  
 *Proof.* By `#124` (General Reversed-Pair Peeling Theorem) at $(l, m, n) = (4, 4, 7)$, if $c_{ij}(D) = 0$ then
-$$\operatorname{cr}(D) \;\ge\; \operatorname{cr}(K_{4,4,5}) + (7 - 2)\,z(8) + 4\,z(4) + 4\,z(4) \;=\; 92 + 5 \cdot 12 + 8 + 8 \;=\; 168,$$
-contradicting $\operatorname{cr}(D) \le 167$. $\square$
+$$\mathrm{cr}(D) \;\ge\; \mathrm{cr}(K_{4,4,5}) + (7 - 2)\,z(8) + 4\,z(4) + 4\,z(4) \;=\; 92 + 5 \cdot 12 + 8 + 8 \;=\; 168,$$
+contradicting $\mathrm{cr}(D) \le 167$. $\square$
 
 ---
 
@@ -79,9 +79,9 @@ In Section 2 of the standalone verifier, we establish five **completely uncouple
 
 ---
 
-## 4. Exact Uncoupled Closure of All $F \ge 9$ Under $\operatorname{cr}(D) \le 167$ (Lossless Pure-Integer Duals)
+## 4. Exact Uncoupled Closure of All $F \ge 9$ Under $\mathrm{cr}(D) \le 167$ (Lossless Pure-Integer Duals)
 
-Under the counterexample hypothesis $\operatorname{cr}(D) \le 167$ (which supplies $c_{ij}(D) \ge 1$ via Lemma 2.1), Section 4 of the standalone verifier certifies that for **every** non-increasing integer 7-tuple $w_0 \ge w_1 \ge \dots \ge w_6$ with $w_0 \le 8$:
+Under the counterexample hypothesis $\mathrm{cr}(D) \le 167$ (which supplies $c_{ij}(D) \ge 1$ via Lemma 2.1), Section 4 of the standalone verifier certifies that for **every** non-increasing integer 7-tuple $w_0 \ge w_1 \ge \dots \ge w_6$ with $w_0 \le 8$:
 $$W_7 - E_7 \;\le\; 9.$$
 (The printed maximum certified gap `9` at `(2,2,2,2,2,1,-1)` is an upper bound on the LP dual certificates, not a claim of an attainable drawing; only the certified inequality $W_7 - E_7 \le 9$ is used.)
 
@@ -91,13 +91,13 @@ and similarly every low-$F$ candidate with $W_7 \ge F + 1$ and $w_0 \le F$ satis
 
 Every tuple surviving the trivial exact-integer pairwise and 4-subset average prunes is certified by an explicit non-negative integer dual certificate $(D_{\mathrm{eff}}, Y_r \ge 0, Z_e \ge 0)$ satisfying $\sum_{r : e \in S_r} Y_r + Z_e = D_{\mathrm{eff}}$ for every edge $e \in E(K_7)$, proving
 $$C_7 \;\ge\; \left\lceil \frac{\sum_r Y_r b_r + \sum_e Z_e L_e}{D_{\mathrm{eff}}} \right\rceil \;\ge\; 108 + W_7 - 9$$
-in pure Python `int` arithmetic. Consequently, every good drawing with $F \ge 9$ satisfies $\operatorname{cr}(D) \ge 168 + F - 9 \ge 168$.
+in pure Python `int` arithmetic. Consequently, every good drawing with $F \ge 9$ satisfies $\mathrm{cr}(D) \ge 168 + F - 9 \ge 168$.
 
 ---
 
 ## 5. Exact Star-Level Rotation B&B Closure of All $F \in \{0..8\}$
 
-For $F = X_{AB} - 4 \in \{0..8\}$, the $K_{4,4}$ subdrawing $D|_{A \cup B}$ has total crossings $X_{AB} = w_1 + 2 w_2 = 4 + F$, where $w_1 = \operatorname{popcount}(x_{\mathrm{mask}})$. By the upstream $C_4$ single-crossing lemma (`DRAWING_TO_CNF_REDUCTION_PROOF.md`), every good spherical drawing already satisfies $w_2 = 0$ (hence $w_1 = 4 + F$). As a harmless defensive check, Section 5 also runs all $(F, w_1, w_2)$ branches with $w_2 \ge 1$ and $w_1 + 2w_2 = 4 + F$ (note that these defensive branches do not extend soundness to non-good drawings).
+For $F = X_{AB} - 4 \in \{0..8\}$, the $K_{4,4}$ subdrawing $D|_{A \cup B}$ has total crossings $X_{AB} = w_1 + 2 w_2 = 4 + F$, where $w_1 = \mathrm{popcount}(x_{\mathrm{mask}})$. By the upstream $C_4$ single-crossing lemma (`DRAWING_TO_CNF_REDUCTION_PROOF.md`), every good spherical drawing already satisfies $w_2 = 0$ (hence $w_1 = 4 + F$). As a harmless defensive check, Section 5 also runs all $(F, w_1, w_2)$ branches with $w_2 \ge 1$ and $w_1 + 2w_2 = 4 + F$ (note that these defensive branches do not extend soundness to non-good drawings).
 
 ### 5.1 Exhaustive $\mathbb{F}_2$-Parity Orbit Classification ($w_1 = 4..12$)
 Section 3B of the verifier classifies all $6^8 = 1{,}679{,}616$ rotation systems of $K_{4,4}$ into 875 orbits under $((S_4 \times S_4) \rtimes C_2) \times C_2$ (order 2,304, verified by exact orbit-stabilizer sum), solves the 64 $\mathbb{F}_2$ parity equations (rank 27, nullity 9, 512 solutions per rotation orbit; zero solutions with $w_1 \le 3$), and deduplicates all $w_1 \in \{4..12\}$ into exactly
@@ -115,8 +115,8 @@ Fix a mod-2 core orbit $(r_A, r_B, x_{\mathrm{mask}})$ and any apex $v \in C$ wi
 For every $(F, w_1, w_2)$ with $F \in \{0..8\}$, $w_1 \in \{4..4+F\}$, $w_1 + 2w_2 = 4 + F$:
 - Every surviving non-increasing weight 7-tuple $w_0 \ge \dots \ge w_6$ is enumerated **losslessly** ($w_6 \ge \max(-5 w_0, F + 1 - \sum_{j<6} w_j)$) using exact pure-integer dual certificates on the valid $(F, w_1)$ constraints (`Phi_j1[F]` for $F \le 6$ / `Phi_free` for $F = 7, 8$; `K344_SPECS_BY_W1[w_1]` for $w_1 \le 9$ plus `TRI_UNC_MAP`; `min_cr_S`; `K_{4,4,4..6}` at $F$; `Z_K8`; $c_{ij} \ge 1$).
 - For each surviving tuple, exact pure-integer duals certify suffix lower bounds $\mathrm{sub\_lb}[d]$ on the internal edges of $\{d, \dots, 6\}$ for $d = 0..6$.
-- On every canonical orbit of $w_1$, `k447_certify_bb.cpp` proves that **no** drawing-compatible crossing vector $c \in \mathbb{Z}_{\ge 0}^{21}$ and rotation 7-tuple $(\pi_0, \dots, \pi_6) \in Z_8^7$ simultaneously satisfy $a(\pi_s) \le 8 - w_s$, $c_{st} \ge \max(d_{\mathrm{Woodall}}(\pi_s, \pi_t), L_{st})$, $\sum_{d \le s < t \le 6} c_{st} \ge \mathrm{sub\_lb}[d]$ ($d = 0..6$), and $\sum_{0 \le s < t \le 6} c_{st} < \operatorname{req} = 108 + W_7 - F$ (any returned `WIT` is only a candidate from the pairwise relaxation, not necessarily a drawing):
-  - **Exact `Aut`-symmetry breaking:** Restricts $\pi_0$ to minimum-pool-index representatives under $\operatorname{Aut}(r_A, r_B, x_{\mathrm{mask}}) \le ((S_4 \times S_4) \rtimes C_2) \times C_2$ (compatible with $\mathrm{idx}(\pi_{s-1}) \le \mathrm{idx}(\pi_s)$ on equal-weight blocks).
+- On every canonical orbit of $w_1$, `k447_certify_bb.cpp` proves that **no** drawing-compatible crossing vector $c \in \mathbb{Z}_{\ge 0}^{21}$ and rotation 7-tuple $(\pi_0, \dots, \pi_6) \in Z_8^7$ simultaneously satisfy $a(\pi_s) \le 8 - w_s$, $c_{st} \ge \max(d_{\mathrm{Woodall}}(\pi_s, \pi_t), L_{st})$, $\sum_{d \le s < t \le 6} c_{st} \ge \mathrm{sub\_lb}[d]$ ($d = 0..6$), and $\sum_{0 \le s < t \le 6} c_{st} < \mathrm{req} = 108 + W_7 - F$ (any returned `WIT` is only a candidate from the pairwise relaxation, not necessarily a drawing):
+  - **Exact `Aut`-symmetry breaking:** Restricts $\pi_0$ to minimum-pool-index representatives under $\mathrm{Aut}(r_A, r_B, x_{\mathrm{mask}}) \le ((S_4 \times S_4) \rtimes C_2) \times C_2$ (compatible with $\mathrm{idx}(\pi_{s-1}) \le \mathrm{idx}(\pi_s)$ on equal-weight blocks).
   - **Pairwise-disjoint edge-partition bound:** At depth $d$, the three lower bounds `cur_d` (on $\{0..d-1\}$), $\sum_{s=d}^6 \mathrm{inc}[d][s][\pi_s]$ (cross edges $\{0..d-1\} \times \{d..6\}$), and `rem_int[d]` $= \max(\mathrm{sub\_lb}[d], \sum_{d \le s < t} \mathrm{min\_pair\_d}[s][t])$ (on $\{d..6\}$) partition $E(K_7)$ into three pairwise-disjoint edge sets with zero double counting.
 
 ---

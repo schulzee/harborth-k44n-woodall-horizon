@@ -13,21 +13,21 @@
 Let $G = (V(G), E(G))$ be **any** finite simple graph on $S := |V(G)| \ge 1$ vertices (even **or** odd), and let $G + \overline{K}_n$ denote the **join** of $G$ with an independent set $C$ of $n$ vertices (every $u \in C$ is adjacent to every $v \in V(G)$).
 
 For any drawing $D$ of $G + \overline{K}_n$ on $S^2$ (or $\mathbb{R}^2$), using the standard pairwise edge-crossing counting convention (which coincides with the ordinary crossing number on every simple optimal drawing), partition the pairwise crossings of $D$ into three disjoint sets:
-- $X_0 := \operatorname{cr}_D(G)$: crossings between two edges of $E(G)$;
+- $X_0 := \mathrm{cr}_D(G)$: crossings between two edges of $E(G)$;
 - $X_1 := \sum_{u \in C} x_1(u)$: crossings between $E(G)$ and the star $S_u$ of $u \in C$ (including any self-crossings inside $S_u$ if $D$ is not simple);
 - $X_2 := \sum_{\{u, v\} \subset C} c_{uv}$: crossings between distinct stars $S_u, S_v$ ($u \ne v \in C$), with star-crossing degree $d_2(u) := \sum_{v \ne u} c_{uv}$ satisfying $\sum_{u \in C} d_2(u) = 2 X_2$.
 
-Then $\operatorname{cr}(D) = X_0 + X_1 + X_2$, and deleting any vertex $u \in C$ removes exactly $x_1(u) + d_2(u)$ crossings:
-$$\operatorname{cr}(D) = \operatorname{cr}(D - u) + x_1(u) + d_2(u).$$
+Then $\mathrm{cr}(D) = X_0 + X_1 + X_2$, and deleting any vertex $u \in C$ removes exactly $x_1(u) + d_2(u)$ crossings:
+$$\mathrm{cr}(D) = \mathrm{cr}(D - u) + x_1(u) + d_2(u).$$
 
 Let $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$ and $Z(S, n) := z(S)\,z(n)$. For arbitrary integers $c_0, c_1 \in \mathbb{Z}$, define the linear-plus-Zarankiewicz target function
 $$f(n) := c_0 + c_1 n + Z(S, n).$$
 
 ### Theorem 1 (6-Line General Join-Graph Even-Step Reduction — Zero Lower Bound on $X_0$)
 *Let $S \ge 1$, $c_0, c_1 \in \mathbb{Z}$, and $r \ge 1$ ($n = 2r$). Let $D$ be any drawing of $G + \overline{K}_{2r}$ (under the pairwise crossing convention above) satisfying:*
-1. *(1-vertex deletion)* $\operatorname{cr}(D - u) \ge f(2r - 1)$ for every $u \in C$,
+1. *(1-vertex deletion)* $\mathrm{cr}(D - u) \ge f(2r - 1)$ for every $u \in C$,
 2. *(bipartite Zarankiewicz)* $X_2 \ge Z(S, 2r)$, and
-3. *(deficit)* $\operatorname{cr}(D) = f(2r) - L$ for an arbitrary integer $L \in \mathbb{Z}$.
+3. *(deficit)* $\mathrm{cr}(D) = f(2r) - L$ for an arbitrary integer $L \in \mathbb{Z}$.
 
 *Setting $F := X_0 - c_0$, $E := X_2 - Z(S, 2r) \ge 0$, and $W := 2r c_1 - X_1$ (with **no** lower bound $X_0 \ge c_0$ and **no** sign restriction on $L$ assumed!), we have:*
 $$(2r - 1)\,L + E \;\le\; F, \qquad F + L \;\le\; W \;\le\; 2F - (2r - 2)\,L, \qquad (2r - 1)\,L \;\le\; F.$$
@@ -36,7 +36,7 @@ $$(2r - 1)\,L + E \;\le\; F, \qquad F + L \;\le\; W \;\le\; 2F - (2r - 2)\,L, \q
 Since $z(2r) = r(r - 1)$ and $z(2r - 1) = (r - 1)^2$, we have $z(2r) - z(2r - 1) = r - 1$, hence
 $$f(2r) - f(2r - 1) = c_1 + z(S)(r - 1).$$
 By (1) and (3), every $u \in C$ satisfies
-$$x_1(u) + d_2(u) + L = \operatorname{cr}(D) - \operatorname{cr}(D - u) + L \le f(2r) - f(2r - 1) = c_1 + z(S)(r - 1).$$
+$$x_1(u) + d_2(u) + L = \mathrm{cr}(D) - \mathrm{cr}(D - u) + L \le f(2r) - f(2r - 1) = c_1 + z(S)(r - 1).$$
 Summing over all $2r$ vertices $u \in C$ and using $\sum_u x_1(u) = X_1$, $\sum_u d_2(u) = 2 X_2$, and $2r \cdot z(S)(r - 1) = 2\,z(S)\,r(r - 1) = 2\,Z(S, 2r)$ gives
 $$X_1 + 2 X_2 + 2r L \le 2r c_1 + 2 Z(S, 2r).$$
 Subtracting the total-crossing identity $X_0 + X_1 + X_2 + L = c_0 + 2r c_1 + Z(S, 2r)$ cancels $X_1$ and $2r c_1$ identically, yielding
@@ -44,7 +44,7 @@ $$(2r - 1)\,L + \big(X_2 - Z(S, 2r)\big) \le X_0 - c_0, \quad\text{i.e.,}\quad (
 Since $E \ge 0$, $(2r - 1) L \le F$. Finally, $W = 2r c_1 - X_1 = F + E + L$, so $0 \le E \le F - (2r - 1)L$ directly gives $F + L \le W \le 2F - (2r - 2)L$. $\square$
 
 > **Improvements over earlier Theorem 6.58 (`EvenEvenUniversal.lean`):**
-> 1. **Drops $X_0 \ge Z(2a, 2b)$ completely:** Theorem 1 requires **no** lower bound on $X_0 = \operatorname{cr}_D(G)$ (if $X_0 < c_0$ and $L \ge 1$, then $2r - 1 \le F < 0$ is an immediate contradiction).
+> 1. **Drops $X_0 \ge Z(2a, 2b)$ completely:** Theorem 1 requires **no** lower bound on $X_0 = \mathrm{cr}_D(G)$ (if $X_0 < c_0$ and $L \ge 1$, then $2r - 1 \le F < 0$ is an immediate contradiction).
 > 2. **Arbitrary host graph $G$ on arbitrary (even or odd) order $S$:** No bipartiteness or evenness of $S$ is required.
 > 3. **Factor-of-2+ sharper simple-drawing cap (Lemma 1 below):** Replaces the naive independent-edge-pair bound $2\binom{2a}{2}\binom{2b}{2}$ with the sharp simple-drawing cap $\binom{2a}{2}\binom{2b}{2}$, slashing the cap-based sufficient horizon for $K_{4,4,2r}$ from `70` down to **`34`** and for $K_{4,6,2r}$ from `170` down to **`80`**.
 
@@ -52,20 +52,20 @@ Since $E \ge 0$, $(2r - 1) L \le F$. Finally, $W = 2r c_1 - X_1 = F + E + L$, so
 
 ### Lemma 1 (5-Line $C_4$ Single-Crossing Lemma, Universal 4-Subset Cap, & Sharpness)
 
-Throughout this paper, $\operatorname{cr}_{\max}(G)$ denotes the **maximum crossing number over simple (good) drawings** of $G$ on $S^2$ (adjacent edges do not cross; independent edges cross at most once, transversely; no three open edge interiors meet at a point).
+Throughout this paper, $\mathrm{cr}_{\max}(G)$ denotes the **maximum crossing number over simple (good) drawings** of $G$ on $S^2$ (adjacent edges do not cross; independent edges cross at most once, transversely; no three open edge interiors meet at a point).
 
 1. **($C_4$ Single-Crossing Lemma.)** *In every simple (good) drawing $D$ on $S^2$, every $4$-cycle $C_4 = (u_1, v_1, u_2, v_2)$ has at most $1$ crossing.*
 
    *Proof (5 lines).* Let $e_1 = u_1 v_1$, $e_2 = u_2 v_2$, $e_3 = u_1 v_2$, $e_4 = u_2 v_1$. Suppose $e_1$ and $e_2$ cross at a point $p$; by simplicity, $e_1 \cap e_2 = \{p\}$ transversely, so $X := e_1 \cup e_2$ is an embedded $4$-star ($K_{1,4}$) with center $p$ whose four rays alternate in cyclic order $(u_1, u_2, v_1, v_2)$ (or its mirror). Because $e_3, e_4$ are adjacent to both $e_1$ and $e_2$, their interiors are disjoint from $X$. Deleting a small open star neighborhood $N(X)$ from $S^2$ leaves a closed topological disk $\mathbb{D}^2 := S^2 \setminus N(X)$ whose boundary meets the attachment points in cyclic order $(u_1, u_2, v_1, v_2)$. Thus the chord endpoints $\{u_1, v_2\}$ of $e_3' = e_3 \cap \mathbb{D}^2$ and $\{u_2, v_1\}$ of $e_4' = e_4 \cap \mathbb{D}^2$ do **not** alternate on $\partial \mathbb{D}^2$, so by the Jordan Curve Theorem $|e_3 \cap e_4|$ is even; since simplicity gives $|e_3 \cap e_4| \le 1$, we get $|e_3 \cap e_4| = 0$. $\square$
 
 2. **(Universal 4-Subset Simple-Drawing Cap.)** *For every finite simple graph $G = (V, E)$ and every simple drawing $D$ of $G$,*
-   $$\operatorname{cr}(D) \;\le\; \operatorname{cr}_{\max}(G) \;\le\; \tau_4(G) \;:=\; \#\Big\{Q \in \binom{V(G)}{4} : G[Q] \supseteq 2K_2\Big\} \;\le\; \binom{|V(G)|}{4}.$$
+   $$\mathrm{cr}(D) \;\le\; \mathrm{cr}_{\max}(G) \;\le\; \tau_4(G) \;:=\; \#\Big\{Q \in \binom{V(G)}{4} : G[Q] \supseteq 2K_2\Big\} \;\le\; \binom{|V(G)|}{4}.$$
 
    *Proof.* Every crossing in $D$ occurs between two vertex-disjoint edges, determining a unique $4$-subset $Q \in \binom{V(G)}{4}$ with $G[Q] \supseteq 2K_2$. No $4$-subset $Q$ can carry two crossings, because repeated crossings of a single matching are forbidden by simplicity, and any two distinct perfect matchings on $4$ vertices have union $C_4$, which would give a simple drawing of $C_4$ with $\ge 2$ crossings, contradicting Part 1. Hence the map $\text{crossing} \mapsto Q$ is injective into $\tau_4(G)$ (abstract counting core in Lean 4: `simple_4subset_cap`). $\square$
 
 3. **(Sharpness for Every Complete Multipartite Graph.)** *For every complete $t$-partite graph $G = K_{x_1, \dots, x_t}$ ($t \ge 2$, $S = \sum_{i=1}^t x_i$),*
-   $$\operatorname{cr}_{\max}(K_{x_1, \dots, x_t}) \;=\; \tau_4(K_{x_1, \dots, x_t}) \;=\; \binom{S}{4} - \sum_{i=1}^t \binom{x_i}{4} - \sum_{i=1}^t \binom{x_i}{3}(S - x_i).$$
-   *In particular, for complete bipartite graphs $G = K_{m, n}$, $\operatorname{cr}_{\max}(K_{m, n}) = \binom{m}{2}\binom{n}{2}$ is SHARP (over simple drawings).*
+   $$\mathrm{cr}_{\max}(K_{x_1, \dots, x_t}) \;=\; \tau_4(K_{x_1, \dots, x_t}) \;=\; \binom{S}{4} - \sum_{i=1}^t \binom{x_i}{4} - \sum_{i=1}^t \binom{x_i}{3}(S - x_i).$$
+   *In particular, for complete bipartite graphs $G = K_{m, n}$, $\mathrm{cr}_{\max}(K_{m, n}) = \binom{m}{2}\binom{n}{2}$ is SHARP (over simple drawings).*
 
    *Proof.* A $4$-subset $Q$ of $K_{x_1, \dots, x_t}$ fails to contain $2K_2$ if and only if some part contains all $4$ vertices of $Q$ (inducing $\overline{K}_4$) or $3$ vertices of $Q$ (inducing $K_{1,3}$), giving the exact formula for $\tau_4$. For sharpness, place all $S$ vertices in **generic** convex position on a circle (perturbing angles slightly if needed so that no three chords are concurrent, excluding triple crossings while preserving the cyclic order) with each part $V_i$ forming a contiguous arc, and draw every edge as a straight chord. This produces a simple drawing. For any $4$-subset $Q = \{i < j < k < l\}$ in cyclic order:
    - if $Q$ has $1$ vertex from each of $4$ parts, all $6$ edges exist and $(i,k)$ crosses $(j,l)$;
@@ -74,10 +74,10 @@ Throughout this paper, $\operatorname{cr}_{\max}(G)$ denotes the **maximum cross
    Thus **every** $4$-subset with $G[Q] \supseteq 2K_2$ contributes exactly $1$ crossing, attaining $\tau_4(K_{x_1, \dots, x_t})$ identically (verified directly across 34 multipartite families / 11,327 four-subsets in Section 2 of the Python verifier). $\square$
 
 ### Theorem 2 (General Join-Graph Even-Step Horizon Collapse)
-*Let $G$ be any finite simple graph on $S \ge 1$ vertices, $c_0, c_1 \in \mathbb{Z}$, and $f(n) = c_0 + c_1 n + Z(S, n)$. For **every integer $r \ge 1$** ($n = 2r \ge 2$) satisfying $2r \ge \operatorname{cr}_{\max}(G) - c_0 + 2$ (in particular, $2r \ge \tau_4(G) - c_0 + 2$),*
-$$\operatorname{cr}(G + \overline{K}_{2r - 1}) \ge f(2r - 1) \;\;\land\;\; \operatorname{cr}(K_{S, 2r}) \ge Z(S, 2r) \quad\Longrightarrow\quad \operatorname{cr}(G + \overline{K}_{2r}) \ge f(2r).$$
+*Let $G$ be any finite simple graph on $S \ge 1$ vertices, $c_0, c_1 \in \mathbb{Z}$, and $f(n) = c_0 + c_1 n + Z(S, n)$. For **every integer $r \ge 1$** ($n = 2r \ge 2$) satisfying $2r \ge \mathrm{cr}_{\max}(G) - c_0 + 2$ (in particular, $2r \ge \tau_4(G) - c_0 + 2$),*
+$$\mathrm{cr}(G + \overline{K}_{2r - 1}) \ge f(2r - 1) \;\;\land\;\; \mathrm{cr}(K_{S, 2r}) \ge Z(S, 2r) \quad\Longrightarrow\quad \mathrm{cr}(G + \overline{K}_{2r}) \ge f(2r).$$
 
-*Proof (Lean 4 algebraic core: `join_even_horizon_collapse`).* Choose a simple optimal drawing $D$ of $G + \overline{K}_{2r}$ (achieving $\operatorname{cr}(D) = \operatorname{cr}(G + \overline{K}_{2r})$ by standard arc-swap elimination of self-, adjacent-, and double-crossings). Its restriction $D[G]$ is simple, so $X_0 \le \operatorname{cr}_{\max}(G) \le \tau_4(G)$. If $\operatorname{cr}(D) = f(2r) - L$ with $L \ge 1$, Theorem 1 yields $2r - 1 \le (2r - 1)L \le X_0 - c_0 \le \operatorname{cr}_{\max}(G) - c_0$, contradicting $2r \ge \operatorname{cr}_{\max}(G) - c_0 + 2$. $\square$
+*Proof (Lean 4 algebraic core: `join_even_horizon_collapse`).* Choose a simple optimal drawing $D$ of $G + \overline{K}_{2r}$ (achieving $\mathrm{cr}(D) = \mathrm{cr}(G + \overline{K}_{2r})$ by standard arc-swap elimination of self-, adjacent-, and double-crossings). Its restriction $D[G]$ is simple, so $X_0 \le \mathrm{cr}_{\max}(G) \le \tau_4(G)$. If $\mathrm{cr}(D) = f(2r) - L$ with $L \ge 1$, Theorem 1 yields $2r - 1 \le (2r - 1)L \le X_0 - c_0 \le \mathrm{cr}_{\max}(G) - c_0$, contradicting $2r \ge \mathrm{cr}_{\max}(G) - c_0 + 2$. $\square$
 
 ---
 
@@ -90,8 +90,8 @@ $$\operatorname{cr}(G + \overline{K}_{2r - 1}) \ge f(2r - 1) \;\;\land\;\; \oper
    $$F_{\max}(2a, 2b) \;:=\; \binom{2a}{2}\binom{2b}{2} - Z(2a, 2b) \;=\; ab(3ab - a - b).$$
 3. **Unconditional Proof of the Even-Step Implication Above the Cap Horizon (Lean 4 lower-bound core: `even_part_tripartite_horizon_collapse`):**
    For **every** $a, b, r \ge 1$ with $2r \ge ab(3ab - a - b) + 2$, the lower-bound implication
-   $$\operatorname{cr}(K_{2a, 2b, 2r - 1}) \ge H(2a, 2b, 2r - 1) \;\;\land\;\; \operatorname{cr}(K_{2a + 2b, 2r}) \ge Z(2a + 2b, 2r) \quad\Longrightarrow\quad \operatorname{cr}(K_{2a, 2b, 2r}) \ge H(2a, 2b, 2r)$$
-   holds with **zero** computer assistance and **zero** assumption that $\operatorname{cr}(K_{2a, 2b}) \ge Z(2a, 2b)$ (note that the two displayed antecedents remain required hypotheses). Combining this lower inequality with the established Harborth (1971) / Gethner–Hogben–Lidický–Pfender–Ruiz–Young (2017) upper-bound drawing $\operatorname{cr}(K_{l,m,n}) \le H(l,m,n)$ yields exact equality $\operatorname{cr}(K_{2a, 2b, 2r}) = H(2a, 2b, 2r)$.
+   $$\mathrm{cr}(K_{2a, 2b, 2r - 1}) \ge H(2a, 2b, 2r - 1) \;\;\land\;\; \mathrm{cr}(K_{2a + 2b, 2r}) \ge Z(2a + 2b, 2r) \quad\Longrightarrow\quad \mathrm{cr}(K_{2a, 2b, 2r}) \ge H(2a, 2b, 2r)$$
+   holds with **zero** computer assistance and **zero** assumption that $\mathrm{cr}(K_{2a, 2b}) \ge Z(2a, 2b)$ (note that the two displayed antecedents remain required hypotheses). Combining this lower inequality with the established Harborth (1971) / Gethner–Hogben–Lidický–Pfender–Ruiz–Young (2017) upper-bound drawing $\mathrm{cr}(K_{l,m,n}) \le H(l,m,n)$ yields exact equality $\mathrm{cr}(K_{2a, 2b, 2r}) = H(2a, 2b, 2r)$.
 4. **All $K_{2, m, 2r}$ (both even AND odd $m \ge 1$; Lean 4 lower-bound core: `two_part_tripartite_horizon_collapse`):**
    Since $z(2) = 0$, $H(2, m, n) = z(m)\,n + Z(2 + m, n)$ for all $n \ge 0$, and $F_{\max}(2, m) = \binom{m}{2}$, so the same lower-bound (and hence equality) implication holds for every $r \ge 1$ with $2r \ge \binom{m}{2} + 2$ (including $m = 1$, where the threshold is $2$).
 
@@ -99,7 +99,7 @@ $$\operatorname{cr}(G + \overline{K}_{2r - 1}) \ge f(2r - 1) \;\;\land\;\; \oper
 
 *(Note: each $N_0(2a, 2b)$ is the exact threshold of this cap-based contradiction method; it is a proved sufficient threshold, not a proved minimal threshold for the actual graph implication.)*
 
-| Family | $S = 2a + 2b$ | $Z(2a, 2b)$ | $\operatorname{cr}_{\max}(K_{2a, 2b}) = \binom{2a}{2}\binom{2b}{2}$ | $F_{\max}(2a, 2b)$ | **Cap-Based Horizon $2r \ge N_0$** | Old Thm 6.58 (`2 * cap`) |
+| Family | $S = 2a + 2b$ | $Z(2a, 2b)$ | $\mathrm{cr}_{\max}(K_{2a, 2b}) = \binom{2a}{2}\binom{2b}{2}$ | $F_{\max}(2a, 2b)$ | **Cap-Based Horizon $2r \ge N_0$** | Old Thm 6.58 (`2 * cap`) |
 |---|---:|---:|---:|---:|---:|---:|
 | **$K_{2, 2, 2r}$** | $4$ | $0$ | $1$ | $1$ | **$2r \ge 4$** | $2r \ge 4$ |
 | **$K_{2, 4, 2r}$** | $6$ | $0$ | $6$ | $6$ | **$2r \ge 8$** | $2r \ge 14$ |
@@ -120,14 +120,14 @@ $$\operatorname{cr}(G + \overline{K}_{2r - 1}) \ge f(2r - 1) \;\;\land\;\; \oper
 
 We intentionally **do not** invent or assume an unverified general closed-form $k$-partite Harborth conjecture for $k \ge 4$ (where even $K_{1, \dots, 1} = K_k$ reduces to Guy's conjecture, which has a distinct $4$-part structure). Instead, Theorem 2 already handles **every** complete $k$-partite graph $K_{x_1, \dots, x_{k-1}, 2r} = K_{x_1, \dots, x_{k-1}} + \overline{K}_{2r}$ whenever a proved or conjectured formula for $K_{x_1, \dots, x_{k-1}, n}$ takes the linear-plus-Zarankiewicz form $f(n) = c_0 + c_1 n + Z(S, n)$ ($S = \sum_{i=1}^{k-1} x_i$), with the sharp simple-drawing cap $\tau_4(K_{x_1, \dots, x_{k-1}})$ of Lemma 1(3).
 
-*Concrete $k = 4$ illustration:* For $G = K_{2, 2, 2}$ (the planar octahedron, $S = 6$, $c_0 = 0$), Lemma 1(3) gives $\operatorname{cr}_{\max}(K_{2, 2, 2}) = \tau_4(K_{2, 2, 2}) = \binom{6}{4} = 15$. Thus for any target formula of the form $f(n) = c_1 n + Z(6, n)$ (e.g. $3n + Z(6, n)$), Theorem 2 yields an unconditional proof of the even-step implication for every even $2r \ge 18$ directly from $f(2r - 1)$ and Kleitman's $\operatorname{cr}(K_{6, 2r}) = Z(6, 2r)$.
+*Concrete $k = 4$ illustration:* For $G = K_{2, 2, 2}$ (the planar octahedron, $S = 6$, $c_0 = 0$), Lemma 1(3) gives $\mathrm{cr}_{\max}(K_{2, 2, 2}) = \tau_4(K_{2, 2, 2}) = \binom{6}{4} = 15$. Thus for any target formula of the form $f(n) = c_1 n + Z(6, n)$ (e.g. $3n + Z(6, n)$), Theorem 2 yields an unconditional proof of the even-step implication for every even $2r \ge 18$ directly from $f(2r - 1)$ and Kleitman's $\mathrm{cr}(K_{6, 2r}) = Z(6, 2r)$.
 
 ---
 
 ## 4. Mission 3B: All-$n$ Conditional Bridge Analysis for $K_{4, 4, n}$ (Gap $2r \in \{10, \dots, 32\}$, Odd $n$, and $K_{3, 4, n}$ Status)
 
 ### 4.1 The Even Gap $2r \in \{10, 12, \dots, 32\}$ for $K_{4, 4, 2r}$: Exact Continuous Uncoupled-LP Ceiling
-At least $34$ ($2r \ge 34$), Theorem 3 closes $K_{4, 4, 2r}$ from $K_{4, 4, 2r - 1} \ge H$ and $K_{8, 2r} \ge Z$ in 6 lines. At $n = 8$ (together with prior `[1-ref]` $K_{4,4,4..7}$), `#128` (`[1-ref]`) already establishes $\operatorname{cr}(K_{4, 4, 8}) = 212$ unconditionally. For the remaining finite gap $2r \in \{10, 12, \dots, 32\}$ ($12$ even values), Theorem 1 restricts $F = X_{AB} - 4 \in [2r - 1, 32]$ with $F + 1 \le W_{2r} \le 2F - (2r - 2)$.
+At least $34$ ($2r \ge 34$), Theorem 3 closes $K_{4, 4, 2r}$ from $K_{4, 4, 2r - 1} \ge H$ and $K_{8, 2r} \ge Z$ in 6 lines. At $n = 8$ (together with prior `[1-ref]` $K_{4,4,4..7}$), `#128` (`[1-ref]`) already establishes $\mathrm{cr}(K_{4, 4, 8}) = 212$ unconditionally. For the remaining finite gap $2r \in \{10, 12, \dots, 32\}$ ($12$ even values), Theorem 1 restricts $F = X_{AB} - 4 \in [2r - 1, 32]$ with $F + 1 \le W_{2r} \le 2F - (2r - 2)$.
 
 Can the purely **uncoupled continuous crossing-matrix LP** (using `PHI_FREE`, `TRI_UNC_MAP`, `MIN_CR_S`, `#127` Section 4's $W_7 - E_7 \le 9$, all subset bounds $Z(8, k)$ for $3 \le k \le 2r$, and 1-vertex deletion $C(S_{2r-1}) \ge Z(8, 2r-1) + W(S_{2r-1}) - F$) close $2r \in \{10, \dots, 32\}$? **No — we prove an exact continuous-relaxation obstruction across the entire gap:**
 
@@ -157,7 +157,7 @@ Can the purely **uncoupled continuous crossing-matrix LP** (using `PHI_FREE`, `T
      $$A'_t \;=\; 1{,}135{,}904\, t^2 - 8\, t \;=\; Z(8, 616 t + 1) - 2{,}464\, t^2 - 8\, t \;<\; Z(8, 616 t + 1)$$
      (at $t = 1$, $N' = 617$: `1,135,896 < 1,138,368`, deficit `-2,472`).
 
-   Thus $D_8 - 6J$ is **strictly non-copositive** on $\mathbb{R}_{\ge 0}^{5040}$: no universal certificate based solely on unconstrained pairwise Woodall $D_8$ distances can certify $\operatorname{cr}(K_{8, n}) \ge Z(8, n)$ (for even or odd $n$) without additional higher-order ($K_{8, k}$, $k \ge 3$) or side-constrained inequalities (note: this does not exclude stronger SDP formulations incorporating additional valid constraints).
+   Thus $D_8 - 6J$ is **strictly non-copositive** on $\mathbb{R}_{\ge 0}^{5040}$: no universal certificate based solely on unconstrained pairwise Woodall $D_8$ distances can certify $\mathrm{cr}(K_{8, n}) \ge Z(8, n)$ (for even or odd $n$) without additional higher-order ($K_{8, k}$, $k \ge 3$) or side-constrained inequalities (note: this does not exclude stronger SDP formulations incorporating additional valid constraints).
 
 ### 4.3 Summary of Known $K_{3, 4, n}$ Status (External Project Context — Not Re-Certified Here)
 Per external project records (`neon/harborth/STATE.md` and `MEMO_K34N_CLASSICAL_CR_CONVERSION_DESIGN.md`; cited for scope context and not independently re-verified by this package):
